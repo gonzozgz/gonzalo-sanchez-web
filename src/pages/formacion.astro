@@ -15,7 +15,7 @@ const servicios = [
       <h1>Formación en IA para <b>equipos sanitarios</b></h1>
       <p class="entrada">Lo mismo que ves en el recetario, adaptado a tu equipo: casos de vuestro día a día, sin datos de pacientes y con un método para comprobar lo que dice la IA.</p>
     </div>
-    <img class="retrato" src={u('gonzalo-formacion.jpg')} alt="Gonzalo Sánchez explicando, con bata" width="640" height="800" />
+    <div class="figura"><img src={u('gonzalo-formacion.webp')} alt="Gonzalo Sánchez explicando, con bata" width="560" height="1115" /></div>
   </section>
   <section class="ancho">
     <div class="rejilla3">
@@ -39,11 +39,13 @@ const servicios = [
 </Base>
 <style>
 .cabeza { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.retrato { width: 100%; max-width: 340px; height: auto; border-radius: 28px; justify-self: end; }
+.figura { position: relative; justify-self: end; width: 100%; max-width: 300px; display: flex; justify-content: center; }
+.figura::before { content: ""; position: absolute; inset: 20% 0 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
+.figura img { position: relative; width: 88%; height: auto; display: block; max-height: 460px; object-fit: contain; object-position: bottom; }
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
 .hablemos { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; align-items: start; }
 .hablemos .foto { width: 120px; height: 120px; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; }
 .fuente { color: var(--suave); font-size: 14px; }
-@media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .retrato { justify-self: start; max-width: 180px; grid-row: 1; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
+@media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .figura { justify-self: start; max-width: 180px; grid-row: 1; } .figura img { max-height: 260px; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
 </style>

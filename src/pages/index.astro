@@ -12,7 +12,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
       <p class="entrada">Recetas gratuitas y en castellano para usar ChatGPT, Gemini, Claude y otras IAs en la consulta, la docencia y la salud pública. Cada una probada en varias IAs y revisada por un médico antes de publicarse.</p>
       <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('formacion/')}>Formación para equipos</a></p>
     </div>
-    <img class="retrato" src={u('gonzalo.jpg')} alt="Gonzalo Sánchez con bata" width="600" height="600" />
+    <div class="figura"><img src={u('gonzalo-recorte.webp')} alt="Gonzalo Sánchez con bata" width="700" height="828" /></div>
   </section>
 
   <section class="ancho">
@@ -53,11 +53,13 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .saludo { font-weight: 700; font-size: 19px; margin: 0 0 14px; }
 .entrada { font-size: 20px; color: var(--suave); max-width: 38em; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
-.retrato { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; justify-self: end; }
+.figura { position: relative; justify-self: end; width: 100%; max-width: 400px; aspect-ratio: 1 / 1.12; display: flex; align-items: flex-end; justify-content: center; }
+.figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
+.figura img { position: relative; width: 92%; height: auto; display: block; }
 .quien { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
 .quien p:first-child { margin-top: 6px; }
 .banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
 .banda p { color: #d9f6f7; margin: 0; }
 .banda .boton { background: var(--claro); color: var(--cian); }
-@media (max-width: 760px) { .heroe, .quien { grid-template-columns: minmax(0, 1fr); } .heroe { gap: 20px; padding-top: 16px; } .retrato { justify-self: start; max-width: 112px; border-radius: 50%; grid-row: 1; } .entrada { font-size: 17px; } .quien { gap: 8px; } }
+@media (max-width: 760px) { .heroe, .quien { grid-template-columns: minmax(0, 1fr); } .heroe { gap: 20px; padding-top: 16px; } .figura { justify-self: start; max-width: 200px; grid-row: 1; } .entrada { font-size: 17px; } .quien { gap: 8px; } }
 </style>
