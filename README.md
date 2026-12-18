@@ -1,6 +1,6 @@
 # Gonzalo Sánchez · IA en salud
 
-Web personal de Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública, y su **Recetario**: recetas gratuitas y en castellano para usar la inteligencia artificial en el trabajo sanitario, con fuentes y sin datos de pacientes.
+Web personal de Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública, y su **Recetario IA**: recetas gratuitas y en castellano para usar la inteligencia artificial en el trabajo sanitario, con fuentes y sin datos de pacientes.
 
 > Herramientas de apoyo: no sustituyen el juicio clínico. Nunca metas datos identificables de pacientes en una IA.
 

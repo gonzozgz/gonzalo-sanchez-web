@@ -39,6 +39,10 @@ const ruta = Astro.url.pathname;
       <p>Textos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a> · código con licencia MIT · <a href="https://github.com/gonzozgz/gonzalo-sanchez-web">código en GitHub</a></p>
     </div>
   </footer>
+  <script>
+    // Enlaces a otras webs (redes, fuentes) en pestaña nueva
+    for (const a of document.querySelectorAll('a[href^="http"]')) if (a.host !== location.host) { a.target = '_blank'; a.rel = (a.rel + ' noopener').trim(); }
+  </script>
 </body>
 </html>
 

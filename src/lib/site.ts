@@ -1,5 +1,5 @@
 // Nombre provisional de la biblioteca: se cambia aquí y en ningún otro sitio.
-export const BIBLIOTECA = 'Recetario';
+export const BIBLIOTECA = 'Recetario IA';
 
 export const SECCIONES: Record<string, string> = {
   empezar: 'Empezar',
