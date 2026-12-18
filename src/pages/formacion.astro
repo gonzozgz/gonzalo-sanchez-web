@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+const servicios = [
+  ['Ponencias', 'Congresos, jornadas y sesiones hospitalarias sobre IA en salud, vacunas y prevención.'],
+  ['Talleres para equipos', 'Formación práctica para servicios, hospitales, colegios profesionales y sociedades científicas. El Reglamento europeo de IA pide que quien usa IA en una organización tenga formación suficiente (artículo 4).'],
+  ['Docencia', 'Sesiones para residentes y estudiantes de ciencias de la salud sobre uso crítico de la IA.'],
+];
+---
+<Base titulo="Formación">
+  <section class="ancho">
+    <span class="etiqueta">En pruebas</span>
+    <h1>Formación en IA para <b>equipos sanitarios</b></h1>
+    <p class="entrada">Lo mismo que ves en la biblioteca, adaptado a tu equipo: casos de vuestro día a día, sin datos de pacientes y con un método para comprobar lo que dice la IA.</p>
+  </section>
+  <section class="ancho">
+    <div class="rejilla3">
+      {servicios.map(([t, d]) => <div class="tarjeta"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <section class="ancho">
+    <h2>Hablemos</h2>
+    <p>Escríbeme por <a href="https://www.instagram.com/gonzalosanchezpreventiva/">Instagram</a> o <a href="https://www.linkedin.com/">LinkedIn</a> con el tipo de centro, el número de personas y la fecha aproximada.</p>
+    <p class="fuente">Reglamento (UE) 2024/1689, <a href="https://ai-act-service-desk.ec.europa.eu/es/ai-act/article-4">artículo 4</a>.</p>
+  </section>
+</Base>
+<style>
+.entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
+.fuente { color: var(--suave); font-size: 14px; }
+</style>

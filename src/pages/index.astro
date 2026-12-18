@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { BIBLIOTECA, REDES, u } from '../lib/site';
+const recetas = (await getCollection('recetas')).slice(0, 3);
+---
+<Base titulo="IA en salud, con fuentes">
+  <section class="ancho heroe">
+    <div>
+      <h1>IA para tu trabajo en salud, <b>con fuentes</b> y <b>sin datos de pacientes</b></h1>
+      <p class="entrada">Recetas gratuitas y en castellano para usar ChatGPT, Gemini, Claude y otras IAs en la consulta, la docencia y la salud pública. Cada una probada y revisada por un médico.</p>
+      <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('laboratorio/')}>Probar el laboratorio</a></p>
+    </div>
+    <div class="ficha" aria-label="Ejemplo de receta">
+      <span class="etiqueta">Receta · básico</span>
+      <h3>El encargo en 4 partes</h3>
+      <ol>
+        <li><b>Contexto:</b> para quién es y qué sabe ya.</li>
+        <li><b>Tarea:</b> qué quieres, en una frase.</li>
+        <li><b>Resultado:</b> formato y extensión.</li>
+        <li><b>Comprobación:</b> cómo vas a saber que está bien.</li>
+      </ol>
+      <a href={u('biblioteca/el-encargo-en-4-partes/')}>Abrir la receta →</a>
+    </div>
+  </section>
+
+  <section class="ancho">
+    <h2>Por dónde empezar</h2>
+    <div class="rejilla3">
+      {recetas.map((r) => (
+        <a class="tarjeta" href={u(`biblioteca/${r.id}/`)}>
+          <span class="etiqueta">{r.data.nivel}</span>
+          <h3>{r.data.titulo}</h3>
+          <p>{r.data.resumen}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="ancho quien">
+    <div class="foto grande" aria-hidden="true"></div>
+    <div>
+      <h2>Quién soy</h2>
+      <p>Soy Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública en un hospital de Bilbao y profesor en la Universidad de Deusto. Divulgo sobre vacunas, prevención e inteligencia artificial en salud.</p>
+      <p>Uso la IA a diario y la reviso como reviso un artículo: con fuentes y sin creérmela a la primera. Aquí comparto lo que me funciona, con sus límites.</p>
+      <p class="redes">{REDES.map((r) => <a href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
+    </div>
+  </section>
+
+  <section class="ancho">
+    <div class="banda">
+      <div>
+        <h2>Formación para equipos</h2>
+        <p>Talleres y ponencias sobre IA para hospitales, colegios profesionales y sociedades científicas.</p>
+      </div>
+      <a class="boton" href={u('formacion/')}>Ver formación</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+.heroe { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 40px; }
+.entrada { font-size: 20px; color: var(--suave); max-width: 38em; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.ficha { background: var(--cian); color: #fff; border-radius: 18px; padding: 28px; transform: rotate(1.5deg); }
+.ficha .etiqueta { color: var(--claro); border-color: rgba(180,255,255,.4); }
+.ficha h3 { margin-top: 12px; }
+.ficha ol { padding-left: 20px; } .ficha li { margin-bottom: 6px; }
+.ficha a { color: var(--claro); font-weight: 700; }
+.quien { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: start; }
+.foto.grande { width: 160px; height: 160px; border-width: 4px; }
+.banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.banda p { color: #d9f6f7; margin: 0; }
+.banda .boton { background: var(--claro); color: var(--cian); }
+@media (max-width: 760px) { .heroe, .quien { grid-template-columns: minmax(0, 1fr); } .ficha { transform: none; } }
+</style>

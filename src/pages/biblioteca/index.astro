@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { BIBLIOTECA, SECCIONES, u } from '../../lib/site';
+const recetas = await getCollection('recetas');
+const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre, recetas: recetas.filter((r) => r.data.seccion === id) }));
+---
+<Base titulo={BIBLIOTECA}>
+  <section class="ancho">
+    <h1>{BIBLIOTECA}: <b>recetas de IA</b> para sanitarios</h1>
+    <p class="entrada">Cada receta trae el texto para pegar en cualquier IA, la versión skill para instalar, un ejemplo con un caso inventado, sus límites y sus fuentes. Gratis.</p>
+    <p class="aviso">Antes de nada: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca en una IA</a>.</p>
+  </section>
+  {secciones.map((s) => (
+    <section class="ancho">
+      <h2>{s.nombre}</h2>
+      {s.recetas.length ? (
+        <div class="rejilla3">
+          {s.recetas.map((r) => (
+            <a class="tarjeta" href={u(`biblioteca/${r.id}/`)}>
+              <span class="etiqueta">{r.data.nivel} · {r.data.herramientas.join(', ')}</span>
+              <h3>{r.data.titulo}</h3>
+              <p>{r.data.resumen}</p>
+            </a>
+          ))}
+        </div>
+      ) : <p class="pronto">Próximamente.</p>}
+    </section>
+  ))}
+</Base>
+<style>
+.entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
+section { padding: 28px 0; }
+.pronto { color: var(--suave); }
+</style>

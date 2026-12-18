@@ -1,0 +1,94 @@
+---
+import { BIBLIOTECA, REDES, u } from '../lib/site';
+interface Props { titulo: string; descripcion?: string }
+const { titulo, descripcion = 'IA en salud, en castellano, con fuentes y sin datos de pacientes. Por Gonzalo Sánchez, médico de Medicina Preventiva y Salud Pública.' } = Astro.props;
+const nav = [
+  ['biblioteca/', BIBLIOTECA],
+  ['laboratorio/', 'Laboratorio'],
+  ['formacion/', 'Formación'],
+  ['cursos/', 'Cursos'],
+];
+const ruta = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo} · Gonzalo Sánchez</title>
+  <meta name="description" content={descripcion} />
+  <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cab">
+    <a class="marca" href={u()}>
+      <span class="foto" aria-hidden="true"></span>
+      <span><strong>Gonzalo Sánchez</strong><small>IA en salud</small></span>
+    </a>
+    <nav aria-label="Principal">
+      {nav.map(([href, texto]) => (
+        <a href={u(href)} aria-current={ruta.includes(href) ? 'page' : undefined}>{texto}</a>
+      ))}
+    </nav>
+  </header>
+  <main id="contenido"><slot /></main>
+  <footer class="pie">
+    <div class="ancho">
+      <p class="redes">{REDES.map((r) => <a href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
+      <p>Herramientas de apoyo: no sustituyen el juicio clínico. Nunca metas datos identificables de pacientes en una IA.</p>
+      <p>Textos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a> · código con licencia MIT · <a href="https://github.com/gonzozgz/gonzalo-sanchez-web">código en GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+:root {
+  color-scheme: light dark;
+  --cian: #003437; --claro: #b4ffff; --azul: #81cae5; --medio: #72c4e1;
+  --bg: light-dark(#fff, #00262a); --ink: light-dark(#003437, #f2fbfb);
+  --suave: light-dark(#4a6466, #a9c9cb); --linea: light-dark(rgba(0,52,55,.12), rgba(255,255,255,.14));
+  --caja: light-dark(#f3fbfc, #003437); --acento: light-dark(#003437, #b4ffff);
+  --rejilla: light-dark(rgba(0,52,55,.06), rgba(255,255,255,.06));
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: clip;
+  background-image: linear-gradient(var(--rejilla) 2px, transparent 2px), linear-gradient(90deg, var(--rejilla) 2px, transparent 2px);
+  background-size: 64px 64px;
+}
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--medio); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -0.045em; line-height: 1.02; margin: 0 0 .4em; }
+h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 400; }
+h1 b, h2 b { font-weight: 700; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); }
+h3 { font-size: 22px; letter-spacing: -0.03em; }
+.ancho { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.marcador { background: linear-gradient(transparent 55%, var(--claro) 55%); color: var(--cian); padding: 0 .1em; }
+.saltar { position: absolute; left: -999px; } .saltar:focus { left: 8px; top: 8px; background: var(--bg); padding: 8px; }
+.cab { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 18px 20px; }
+.marca { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.marca strong { display: block; font-size: 18px; letter-spacing: -0.02em; }
+.marca small { color: var(--suave); font-size: 14px; }
+.foto { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(180deg, var(--azul), var(--medio)); border: 2px solid var(--cian); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+nav a { text-decoration: none; font-weight: 700; padding: 10px 0; border-bottom: 3px solid transparent; }
+nav a[aria-current] { border-color: var(--acento); }
+main { min-height: 60vh; }
+.pie { border-top: 1px solid var(--linea); margin-top: 80px; padding: 28px 0 40px; color: var(--suave); font-size: 15px; }
+.redes { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 700; color: var(--ink); }
+.boton { display: inline-block; background: var(--cian); color: #fff; border: 0; border-radius: 10px; padding: 13px 20px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; }
+.boton.sec { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.etiqueta { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--linea); color: var(--suave); }
+.rejilla3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.tarjeta { background: var(--bg); border: 1.5px solid var(--linea); border-radius: 14px; padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+a.tarjeta:hover { border-color: var(--acento); }
+.tarjeta p { margin: 0; color: var(--suave); }
+pre { background: var(--caja); border: 1.5px solid var(--linea); border-radius: 12px; padding: 18px; overflow-x: auto; white-space: pre-wrap; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.aviso { border-left: 4px solid var(--acento); background: var(--caja); padding: 14px 18px; border-radius: 0 12px 12px 0; }
+section { padding: 48px 0; }
+@media (prefers-reduced-motion: no-preference) { a, .tarjeta { transition: border-color .15s; } }
+</style>

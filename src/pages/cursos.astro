@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+const cursos = [
+  ['Pedir bien a la IA', 'Cómo hacer un encargo que la IA entienda y tú puedas comprobar.'],
+  ['Evidencia con IA sin perder la tarde', 'Buscar, leer y resumir artículos con herramientas de IA, y saber cuándo no fiarse.'],
+  ['IA para preparar clases y sesiones', 'De la idea al material, con fuentes revisadas.'],
+];
+---
+<Base titulo="Cursos">
+  <section class="ancho">
+    <span class="etiqueta">Próximamente</span>
+    <h1>Cursos cortos, <b>en preparación</b></h1>
+    <p class="entrada">Lecciones breves con vídeo, la receta de la biblioteca y un ejercicio. Si te interesa alguno, dímelo: así sé por cuál empezar.</p>
+  </section>
+  <section class="ancho">
+    <div class="rejilla3">
+      {cursos.map(([t, d]) => <div class="tarjeta"><span class="etiqueta">En preparación</span><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+    <p class="cta">¿Quieres que te avise? Escríbeme por <a href="https://www.instagram.com/gonzalosanchezpreventiva/">Instagram</a> y dime cuál te interesa.</p>
+  </section>
+</Base>
+<style>
+.entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
+.cta { margin-top: 28px; font-size: 18px; }
+</style>

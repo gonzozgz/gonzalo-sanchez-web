@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+const partes = [
+  ['contexto', 'Contexto', 'Para quién es, qué sabe ya y qué tienes delante. Ej.: «Soy médica de familia. Preparo una charla de 20 minutos para pacientes mayores de 65 años sin formación sanitaria.»'],
+  ['tarea', 'Tarea', 'Qué quieres, en una frase. Ej.: «Explica por qué se recomienda la vacuna de la gripe cada año.»'],
+  ['resultado', 'Resultado y formato', 'Cómo lo quieres. Ej.: «5 ideas clave, frases de menos de 15 palabras, sin tecnicismos.»'],
+  ['comprobacion', 'Cómo lo vas a comprobar', 'Qué tiene que traer para que puedas revisarlo. Ej.: «Cada cifra con su fuente oficial y el enlace, y dime qué no sabes seguro.»'],
+];
+---
+<Base titulo="Laboratorio">
+  <section class="ancho lab">
+    <div>
+      <h1>Pide <b>mejor</b> a la IA</h1>
+      <p class="entrada">Rellena las cuatro partes del encargo y te lo devuelvo montado para pegar en ChatGPT, Gemini, Claude o la IA que uses. Todo pasa en tu navegador: no se envía ni se guarda nada.</p>
+      <p class="aviso">No escribas datos de pacientes: ni nombre, ni DNI, ni número de historia, ni teléfono, ni fechas exactas. Usa casos inventados. <a href={u('biblioteca/datos-que-no-meter/')}>Por qué</a>.</p>
+      <form id="form">
+        {partes.map(([id, nombre, ayuda], i) => (
+          <label for={id}><span>{i + 1}. {nombre}</span><small>{ayuda}</small>
+            <textarea id={id} rows="3"></textarea>
+          </label>
+        ))}
+        <button class="boton" type="submit">Montar mi encargo</button>
+      </form>
+    </div>
+    <div class="salida" aria-live="polite">
+      <h2>Tu encargo</h2>
+      <p id="alerta" class="aviso" hidden></p>
+      <pre id="resultado">Aquí aparecerá tu encargo listo para copiar.</pre>
+      <button class="boton sec" id="copiar" type="button">Copiar</button>
+      <p class="nota">Más contexto: <a href={u('biblioteca/el-encargo-en-4-partes/')}>la receta del encargo en 4 partes</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Patrones de identificadores habituales en España; avisan, no bloquean.
+  const patrones: [RegExp, string][] = [
+    [/\b\d{8}[A-Za-z]\b/, 'algo que parece un DNI'],
+    [/\b[XYZxyz]\d{7}[A-Za-z]\b/, 'algo que parece un NIE'],
+    [/[\w.+-]+@[\w-]+\.[\w.]+/, 'un correo electrónico'],
+    [/(?:\+34\s?)?\b[6789]\d{2}\s?\d{3}\s?\d{3}\b/, 'algo que parece un teléfono'],
+    [/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/, 'una fecha exacta'],
+    [/\b(?:NHC|historia cl[ií]nica|CIP|TIS)\b\D{0,12}\d{4,}/i, 'un número de historia o de tarjeta sanitaria'],
+  ];
+  const ids = ['contexto', 'tarea', 'resultado', 'comprobacion'];
+  const titulos = ['Contexto', 'Tarea', 'Resultado y formato', 'Cómo lo voy a comprobar'];
+  const $ = (id: string) => document.getElementById(id) as HTMLTextAreaElement;
+  const salida = document.getElementById('resultado')!;
+  const alerta = document.getElementById('alerta')!;
+
+  document.getElementById('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const valores = ids.map((id) => $(id).value.trim());
+    const texto = valores.join('\n');
+    const hallados = patrones.filter(([re]) => re.test(texto)).map(([, n]) => n);
+    alerta.hidden = !hallados.length;
+    alerta.textContent = hallados.length ? `Ojo: he visto ${hallados.join(', ')}. Si es de un paciente real, bórralo antes de pegarlo en una IA.` : '';
+    const partes = valores.map((v, i) => v && `## ${titulos[i]}\n${v}`).filter(Boolean);
+    salida.textContent = partes.length
+      ? partes.join('\n\n') + '\n\nSi te falta información para hacerlo bien, pregúntame antes de responder. Si no sabes algo con seguridad, dilo.'
+      : 'Rellena al menos una parte.';
+  });
+
+  document.getElementById('copiar')!.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(salida.textContent ?? ''); b.textContent = 'Copiado'; }
+    catch { b.textContent = 'Selecciónalo y copia a mano'; }
+    setTimeout(() => (b.textContent = 'Copiar'), 2000);
+  });
+</script>
+
+<style>
+.lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; padding-top: 32px; align-items: start; }
+.entrada { font-size: 19px; color: var(--suave); }
+form { display: grid; gap: 18px; margin-top: 20px; }
+label { display: grid; gap: 4px; }
+label span { font-weight: 700; font-size: 18px; }
+label small { color: var(--suave); font-size: 14px; }
+textarea { font: inherit; font-size: 16px; padding: 12px; border-radius: 10px; border: 1.5px solid var(--linea); background: var(--bg); color: var(--ink); resize: vertical; }
+.salida { position: sticky; top: 20px; background: var(--caja); border-radius: 16px; padding: 24px; border: 1.5px solid var(--linea); }
+.salida pre { background: var(--bg); min-height: 180px; }
+.nota { color: var(--suave); font-size: 15px; }
+@media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } .salida { position: static; } }
+</style>

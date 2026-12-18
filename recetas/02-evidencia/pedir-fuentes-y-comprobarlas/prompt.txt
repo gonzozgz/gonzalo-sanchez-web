@@ -1,0 +1,7 @@
+Responde a esta pregunta: [tu pregunta]
+
+Reglas para las fuentes:
+1. Cada afirmación con dato va con su referencia: autores, año, revista y DOI o PMID.
+2. Al lado de cada referencia, copia la frase literal del artículo de donde sale el dato.
+3. Si no estás seguro de que una referencia existe, no la pongas: escribe «sin fuente comprobada».
+4. Al final, haz una lista de lo que no sabes con seguridad.

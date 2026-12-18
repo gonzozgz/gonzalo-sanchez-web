@@ -1,0 +1,11 @@
+Quiero practicar con un caso clínico INVENTADO. No te voy a dar datos de ningún paciente real.
+
+Créame un caso ficticio con este perfil general:
+- Edad aproximada: [por ejemplo, unos 70 años]
+- Problema principal: [por ejemplo, EPOC y dudas sobre vacunas]
+- Contexto: [por ejemplo, consulta de atención primaria]
+- Para qué lo quiero: [por ejemplo, preparar una sesión para residentes]
+
+Reglas:
+- Inventa todos los datos. No uses nombres reales ni fechas exactas.
+- Si en algún momento te escribo algo que parezca un dato real de un paciente (nombre, DNI, número de historia, teléfono, fecha exacta), avísame y no lo uses.
