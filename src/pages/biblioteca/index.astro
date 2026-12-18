@@ -13,8 +13,11 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
     </div>
     <p class="aviso">Antes de nada: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca en una IA</a>.</p>
   </section>
+  <div class="ancho con-indice">
+  <nav class="indice" aria-label="Secciones del recetario"><strong>Secciones</strong></nav>
+  <div class="indexable">
   {secciones.filter((s) => s.recetas.length).map((s) => (
-    <section class="ancho">
+    <section>
       <h2>{s.nombre}</h2>
       {(
         <div class="rejilla3">
@@ -29,10 +32,12 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
       )}
     </section>
   ))}
-  <section class="ancho">
+  <section>
     <h2>Próximamente</h2>
     <p class="pronto">{secciones.filter((s) => !s.recetas.length).map((s) => <span class="etiqueta">{s.nombre}</span>)}</p>
   </section>
+  </div>
+  </div>
 </Base>
 <style>
 .portada { padding: 12px 0 8px; }

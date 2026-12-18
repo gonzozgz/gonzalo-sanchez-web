@@ -17,8 +17,8 @@ const servicios = [
 <Base titulo="Sobre mí" descripcion="Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública. Enseña a sanitarios a usar la IA con fuentes y sin datos de pacientes.">
   <section class="ancho cabeza">
     <div>
-      <h1>Médico preventivista. <b>Enseño a usar la IA sin fiarse de ella a ciegas.</b></h1>
-      <p class="entrada">Soy Gonzalo Sánchez, especialista en Medicina Preventiva y Salud Pública.</p>
+      <h1>Enseño a sanitarios a usar la IA <b>sin fiarse de ella a ciegas</b></h1>
+      <p class="entrada">Soy Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública.</p>
       <p>La IA me ahorra horas cada semana. También la he visto inventarse una referencia con toda la seguridad del mundo. Por eso la uso como usaría a un residente brillante que acaba de llegar: le encargo trabajo, le pido las fuentes y compruebo lo que me trae.</p>
       <p>En esta web dejo ordenado lo que me funciona. Son recetas que puedes copiar hoy, con sus límites a la vista y una regla fija: ningún dato de pacientes en un chat.</p>
       <p class="botones"><a class="boton" href={`mailto:${CORREO}`}>Escríbeme</a> <a class="boton sec" href={u('biblioteca/')}>Ver el recetario</a></p>
@@ -50,7 +50,7 @@ const servicios = [
   <section class="ancho">
     <h2>Dónde encontrarme</h2>
     <p class="botones">{REDES.map((r) => <a class="boton sec" href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
-    <p class="correo">O escríbeme a <a href={`mailto:${CORREO}`}>{CORREO}</a>.</p>
+    <p class="correo">O escríbeme a <a href={`mailto:${CORREO}`}>{CORREO}</a></p>
   </section>
 </Base>
 <style>

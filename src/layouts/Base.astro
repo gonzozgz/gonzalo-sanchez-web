@@ -43,6 +43,17 @@ const ruta = Astro.url.pathname;
   <script>
     // Enlaces a otras webs (redes, fuentes) en pestaña nueva
     for (const a of document.querySelectorAll('a[href^="http"]')) if (a.host !== location.host) { a.target = '_blank'; a.rel = (a.rel + ' noopener').trim(); }
+    // Índice lateral: se monta con los h2 de la zona marcada y resalta el que estás leyendo
+    const indice = document.querySelector('.indice');
+    if (indice) {
+      const enlaces = new Map();
+      const ver = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { for (const a of enlaces.values()) a.classList.remove('activo'); enlaces.get(e.target)?.classList.add('activo'); } }, { rootMargin: '0px 0px -70% 0px' });
+      document.querySelectorAll('.indexable h2').forEach((h, i) => {
+        h.id ||= 'ap-' + i;
+        const a = Object.assign(document.createElement('a'), { href: '#' + h.id, textContent: h.textContent });
+        indice.append(a); enlaces.set(h, a); ver.observe(h);
+      });
+    }
   </script>
 </body>
 </html>
@@ -96,6 +107,15 @@ pre { background: var(--caja); border: 1.5px solid var(--linea); border-radius: 
 .aviso { border-left: 4px solid var(--acento); background: var(--caja); padding: 14px 18px; border-radius: 0 12px 12px 0; }
 section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
 .tarjeta .etiqueta { align-self: flex-start; }
+/* Misma franja de cabecera en todas las páginas */
+main > section:first-child, main > article > header { background: var(--caja); box-shadow: 0 0 0 100vmax var(--caja); clip-path: inset(0 -100vmax); }
+/* Índice lateral fijo */
+.con-indice { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
+.indice { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; padding-top: 48px; }
+.indice strong { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin-bottom: 8px; }
+.indice a { text-decoration: none; padding: 7px 0 7px 14px; border-left: 2px solid var(--linea); color: var(--suave); }
+.indice a:hover, .indice a.activo { border-color: var(--cian); color: var(--ink); font-weight: 700; }
+@media (max-width: 900px) { .con-indice { grid-template-columns: minmax(0, 1fr); } .indice { display: none; } }
 /* Filas editoriales numeradas (servicios, temas) */
 .filas { border-top: 2px solid var(--ink); }
 .fila { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr) 130px; gap: 8px 32px; align-items: center; padding: 30px 20px 30px 8px; border-bottom: 1px solid var(--linea); text-decoration: none; color: var(--ink); isolation: isolate; }
