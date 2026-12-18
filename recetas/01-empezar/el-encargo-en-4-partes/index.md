@@ -17,7 +17,7 @@ fuentes:
 
 Para cualquier cosa que le pidas a una IA en el trabajo: un resumen, un correo, una tabla, material para una clase. Es la base del resto de recetas y es lo que hace el [laboratorio](../../laboratorio/).
 
-## Las 4 partes - wow
+## Las 4 partes
 
 1. **Contexto.** Para quién es, qué sabe ya y qué tienes delante. Es lo que más cambia la respuesta.
 2. **Tarea.** Qué quieres, en una frase y con un verbo claro.
