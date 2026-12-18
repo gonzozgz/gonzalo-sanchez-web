@@ -7,11 +7,20 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 <Base titulo="IA en salud, con fuentes">
   <section class="ancho heroe">
     <div>
-      <h1>Hola, soy <b>Gonzalo</b></h1>
-      <p class="entrada">Médico preventivista. Aquí comparto recetas gratuitas para usar la IA en tu trabajo en salud, <b>con fuentes</b> y <b>sin datos de pacientes</b>.</p>
+      <h1>IA para sanitarios, <b>explicada por un médico</b></h1>
+      <p class="entrada">Soy Gonzalo Sánchez, médico preventivista. Aquí tienes recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo: con sus fuentes, con sus límites y sin meter datos de pacientes.</p>
       <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('sobre-mi/')}>Quién soy</a></p>
     </div>
     <div class="figura"><img src={u('gonzalo-recorte.webp')} alt="Gonzalo Sánchez con bata" width="700" height="828" /></div>
+  </section>
+
+  <section class="ancho">
+    <h2>Qué hay aquí</h2>
+    <div class="filas">
+      <a class="fila" href={u('biblioteca/')}><span class="num">01</span><h3>{BIBLIOTECA}</h3><p>Textos listos para copiar y pegar en tu IA, con un ejemplo, sus límites y sus fuentes. Gratis.</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
+      <a class="fila" href={u('formacion/')}><span class="num">02</span><h3>Formación</h3><p>Ponencias y talleres para equipos sanitarios que quieren usar la IA con método.</p><span class="ir">Ver <span aria-hidden="true">→</span></span></a>
+      <a class="fila" href={u('cursos/')}><span class="num">03</span><h3>Cursos</h3><p>Lecciones cortas, en preparación. Deja tu correo y te aviso cuando abra el primero.</p><span class="ir">Apuntarme <span aria-hidden="true">→</span></span></a>
+    </div>
   </section>
 
   <section class="ancho">
@@ -30,8 +39,8 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   <section class="ancho">
     <div class="banda">
       <div>
-        <h2>Formación para equipos</h2>
-        <p>Talleres y ponencias sobre IA para hospitales, colegios profesionales y sociedades científicas.</p>
+        <h2>¿Una charla o un taller para tu equipo?</h2>
+        <p>Para hospitales, colegios profesionales y sociedades científicas. Con vuestros casos y sin datos de pacientes.</p>
       </div>
       <a class="boton" href={u('formacion/')}>Ver formación</a>
     </div>

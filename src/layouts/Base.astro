@@ -54,13 +54,13 @@ const ruta = Astro.url.pathname;
   --bg: light-dark(#fff, #00262a); --ink: light-dark(#003437, #f2fbfb);
   --suave: light-dark(#4a6466, #a9c9cb); --linea: light-dark(rgba(0,52,55,.12), rgba(255,255,255,.14));
   --caja: light-dark(#f3fbfc, #003437); --acento: light-dark(#003437, #b4ffff);
-  --rejilla: light-dark(rgba(0,52,55,.06), rgba(255,255,255,.06));
+  --rejilla: light-dark(rgba(0,52,55,.045), rgba(255,255,255,.06));
 }
 * { box-sizing: border-box; min-width: 0; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: clip;
-  background-image: linear-gradient(var(--rejilla) 2px, transparent 2px), linear-gradient(90deg, var(--rejilla) 2px, transparent 2px);
+  font: 18px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: clip;
+  background-image: linear-gradient(var(--rejilla) 1px, transparent 1px), linear-gradient(90deg, var(--rejilla) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 a { color: inherit; text-underline-offset: 3px; }
@@ -96,6 +96,29 @@ pre { background: var(--caja); border: 1.5px solid var(--linea); border-radius: 
 .aviso { border-left: 4px solid var(--acento); background: var(--caja); padding: 14px 18px; border-radius: 0 12px 12px 0; }
 section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
 .tarjeta .etiqueta { align-self: flex-start; }
+/* Filas editoriales numeradas (servicios, temas) */
+.filas { border-top: 2px solid var(--ink); }
+.fila { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr) 130px; gap: 8px 32px; align-items: center; padding: 30px 20px 30px 8px; border-bottom: 1px solid var(--linea); text-decoration: none; color: var(--ink); isolation: isolate; }
+.fila::before { content: ""; position: absolute; inset: 0; background: var(--claro); z-index: -1; transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+a.fila:hover::before, a.fila:focus-visible::before { transform: scaleX(1); }
+.fila .num { font-size: 64px; line-height: 1; font-weight: 300; color: var(--medio); letter-spacing: -0.04em; transition: color .3s; }
+a.fila:hover .num { color: var(--cian); }
+.fila h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 0; }
+.fila p { margin: 0; color: var(--suave); }
+a.fila:hover p { color: var(--cian); }
+.fila .ir { font-weight: 700; white-space: nowrap; justify-self: end; }
+@media (max-width: 760px) { .fila .ir { justify-self: start; } }
+.fila .ir span { display: inline-block; transition: transform .3s; }
+a.fila:hover .ir span { transform: translateX(8px); }
+@media (max-width: 760px) { .fila { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } .fila .num { font-size: 44px; } }
+/* Preguntas frecuentes */
+.faq details { border-bottom: 1px solid var(--linea); }
+.faq details:first-of-type { border-top: 2px solid var(--ink); }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 20px; padding: 20px 36px 20px 0; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 28px; font-weight: 400; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 20px; color: var(--suave); max-width: 44em; }
 .etiqueta::first-letter { text-transform: uppercase; }
 /* Movimiento: transición suave entre páginas y aparición al hacer scroll. Respeta «reducir movimiento». */
 @media (prefers-reduced-motion: no-preference) {
@@ -104,7 +127,7 @@ section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
   .tarjeta { transition: transform .25s ease, box-shadow .25s ease; }
   a.tarjeta:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,52,55,.12); }
   @supports (animation-timeline: view()) {
-    .tarjeta, section h2, .banda, .trae li { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .tarjeta, section h2, .banda, .fila, .faq details, .hito { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
   }
 }
 @media (prefers-reduced-motion: no-preference) {

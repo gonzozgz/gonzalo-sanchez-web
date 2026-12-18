@@ -3,9 +3,20 @@ import Base from '../layouts/Base.astro';
 import { u } from '../lib/site';
 const CORREO = 'gonzalosanchez.preventiva@gmail.com';
 const servicios = [
-  ['Ponencias', 'Congresos, jornadas y sesiones hospitalarias sobre IA en salud, vacunas y prevención.'],
-  ['Talleres para equipos', 'Formación práctica para servicios, hospitales, colegios profesionales y sociedades científicas. El Reglamento europeo de IA pide que quien usa IA en una organización tenga formación suficiente (artículo 4).'],
-  ['Docencia', 'Sesiones para residentes y estudiantes de ciencias de la salud sobre uso crítico de la IA.'],
+  ['Ponencias', 'Para congresos, jornadas y sesiones hospitalarias. Sobre IA en salud, vacunas y prevención.'],
+  ['Talleres para equipos', 'Práctica con ordenador para servicios, hospitales, colegios profesionales y sociedades científicas. El Reglamento europeo de IA pide que quien usa IA en una organización tenga formación suficiente (artículo 4).'],
+  ['Docencia', 'Sesiones para residentes y estudiantes de ciencias de la salud sobre cómo usar la IA con espíritu crítico.'],
+];
+const temas = [
+  ['01', 'Lo que nunca debes pegar en un chat', 'IA y datos de pacientes: qué es un dato identificable, qué dice el RGPD y cómo trabajar con casos inventados.'],
+  ['02', 'Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.'],
+  ['03', 'Buscar evidencia sin referencias inventadas', 'Qué herramientas citan de verdad, cómo comprobar una referencia en dos minutos y cuándo no fiarse.'],
+];
+const faq = [
+  ['¿Presencial o en línea?', 'Las dos. Los talleres funcionan mejor en persona, con cada asistente en su ordenador.'],
+  ['¿Hace falta saber de IA?', 'No. Se parte de cero y se trabaja con herramientas gratuitas o con las que ya tenga tu centro.'],
+  ['¿Se adapta a nuestro servicio?', 'Sí. Antes de la sesión me cuentas qué hacéis y preparo ejemplos de vuestro día a día, siempre con casos inventados.'],
+  ['¿Se usan datos de pacientes?', 'Nunca. Es la primera regla del taller y la primera que se enseña.'],
 ];
 ---
 <Base titulo="Formación">
@@ -13,7 +24,8 @@ const servicios = [
     <div>
       <span class="etiqueta">En pruebas</span>
       <h1>Formación en IA para <b>equipos sanitarios</b></h1>
-      <p class="entrada">Lo mismo que ves en el recetario, adaptado a tu equipo: casos de vuestro día a día, sin datos de pacientes y con un método para comprobar lo que dice la IA.</p>
+      <p class="entrada">Tu equipo sale de la sesión usando la IA con método: sabe qué pedirle, qué no meterle nunca y cómo comprobar lo que responde.</p>
+      <p class="botones"><a class="boton" href={`mailto:${CORREO}?subject=Formaci%C3%B3n`}>Escríbeme</a></p>
     </div>
     <div class="figura"><img src={u('gonzalo-formacion.webp')} alt="Gonzalo Sánchez explicando, con bata" width="560" height="1115" /></div>
   </section>
@@ -21,6 +33,17 @@ const servicios = [
     <div class="rejilla3">
       {servicios.map(([t, d]) => <div class="tarjeta"><h3>{t}</h3><p>{d}</p></div>)}
     </div>
+  </section>
+  <section class="ancho">
+    <h2>Temas de charla</h2>
+    <div class="filas">
+      {temas.map(([n, t, d]) => <div class="fila tema"><span class="num">{n}</span><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+    <p class="nota">Si necesitas otro tema de IA en salud, vacunas o prevención, cuéntamelo.</p>
+  </section>
+  <section class="ancho faq">
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
   </section>
   <section class="ancho hablemos">
     <img class="foto" src={u('gonzalo.jpg')} alt="" width="120" height="120" />
@@ -47,6 +70,9 @@ const servicios = [
 .hablemos .foto { width: 120px; height: 120px; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; }
 .fuente { color: var(--suave); font-size: 14px; }
+.fila.tema { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); }
+.nota { color: var(--suave); margin-top: 20px; }
+@media (max-width: 760px) { .fila.tema { grid-template-columns: minmax(0, 1fr); } }
 .correo { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .figura { display: none; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
 </style>
