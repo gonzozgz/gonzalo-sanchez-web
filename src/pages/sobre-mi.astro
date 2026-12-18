@@ -1,44 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
 import { REDES, u } from '../lib/site';
+const CORREO = 'gonzalosanchez.preventiva@gmail.com';
 const facetas = [
-  ['Resultados en salud', 'Medir el impacto real de cada intervención, recoger la experiencia de los pacientes y llevar esos datos a la gestión sanitaria y por procesos.'],
-  ['Docencia', 'Profesor de Medicina Preventiva y Salud Pública en el grado de Medicina de la Universidad de Deusto.'],
-  ['Tesis doctoral', 'Sobre el cribado de cáncer colorrectal, en la Universidad del País Vasco (UPV/EHU).'],
-  ['Divulgación', 'Vídeos cortos sobre vacunas, IA en salud y prevención, contados con calma y con evidencia.'],
+  ['IA en el día a día', 'La uso para buscar evidencia, resumir artículos, preparar clases y ordenar ideas. Y la reviso como reviso un artículo: con fuentes y sin creérmela a la primera.'],
+  ['Divulgación', 'En Instagram, TikTok, YouTube y LinkedIn hablo de vacunas, IA en salud y prevención, con calma y con evidencia.'],
+  ['Docencia', 'Doy clase de Medicina Preventiva y Salud Pública en el grado de Medicina de la Universidad de Deusto.'],
+  ['Ponencias y congresos', 'Hablo en jornadas, sesiones y congresos sobre cómo usar la IA en el trabajo sanitario sin perder rigor.'],
+];
+const servicios = [
+  { n: '01', t: 'Ponencias', d: 'Una charla sobre IA en salud, vacunas o prevención para tu congreso, jornada o sesión. Clara, con datos y con ejemplos que se entienden.', asunto: 'Ponencia' },
+  { n: '02', t: 'Talleres de IA para equipos', d: 'Formación práctica para tu servicio u organización: vuestros casos, sin datos de pacientes y con un método para comprobar lo que dice la IA.', asunto: 'Taller de IA' },
+  { n: '03', t: 'Colaboraciones', d: 'Contenido de divulgación con medios, sociedades científicas y marcas del sector, siempre con evidencia detrás.', asunto: 'Colaboración' },
 ];
 ---
-<Base titulo="Sobre mí" descripcion="Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública, docente y divulgador.">
+<Base titulo="Sobre mí" descripcion="Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública, docente y divulgador de IA en salud y vacunas.">
   <section class="ancho cabeza">
     <div>
       <h1>Sobre <b>mí</b></h1>
-      <p class="entrada">Soy Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública en Osakidetza.</p>
-      <p>Contar cuántas personas se vacunan es relativamente fácil. Lo que intento medir es si después les va mejor: si ingresan menos, si se encuentran mejor. Esa pregunta tiene menos respuestas publicadas de las que uno esperaría.</p>
-      <p>La IA la uso a diario y la reviso como reviso un artículo: con fuentes y sin creérmela a la primera. En el recetario comparto lo que me funciona, con sus límites.</p>
+      <p class="entrada">Soy Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública.</p>
+      <p>Uso la inteligencia artificial a diario en mi trabajo y enseño a otros sanitarios a usarla bien: con fuentes, con método y sin meter nunca datos de pacientes. Lo cuento en redes, en clase y en congresos.</p>
     </div>
     <div class="figura"><img src={u('gonzalo-formacion.webp')} alt="Gonzalo Sánchez con bata" width="560" height="1115" /></div>
   </section>
+
   <section class="ancho">
     <h2>A qué me dedico</h2>
     <div class="rejilla2">
       {facetas.map(([t, d]) => <div class="tarjeta"><h3>{t}</h3><p>{d}</p></div>)}
     </div>
   </section>
-  <section class="ancho">
-    <div class="banda">
-      <h2>Qué puedo hacer por ti</h2>
-      <ul>
-        <li><b>Ponencias</b> sobre vacunas, prevención e IA en salud, para congresos, jornadas y sesiones.</li>
-        <li><b>Talleres de IA</b> para equipos sanitarios: prácticos, con vuestros casos y sin datos de pacientes.</li>
-        <li><b>Colaboraciones</b> de divulgación con marcas, medios y sociedades científicas, siempre con evidencia detrás.</li>
-      </ul>
-      <p class="botones"><a class="boton" href="mailto:gonzalosanchez.preventiva@gmail.com">Escríbeme</a> <a class="boton sec" href={u('formacion/')}>Ver formación</a></p>
+
+  <section class="ancho servicios">
+    <h2>Qué puedo hacer <b>por ti</b></h2>
+    <div class="lista">
+      {servicios.map((s) => (
+        <a class="servicio" href={`mailto:${CORREO}?subject=${encodeURIComponent(s.asunto)}`}>
+          <span class="num">{s.n}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+          <span class="ir">Escríbeme <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
     </div>
   </section>
+
   <section class="ancho">
     <h2>Dónde encontrarme</h2>
     <p class="botones">{REDES.map((r) => <a class="boton sec" href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
-    <p>¿Una charla, un taller o una colaboración? Mira <a href={u('formacion/')}>formación</a> o escríbeme a <a class="correo" href="mailto:gonzalosanchez.preventiva@gmail.com">gonzalosanchez.preventiva@gmail.com</a>.</p>
+    <p class="correo">O escríbeme a <a href={`mailto:${CORREO}`}>{CORREO}</a>.</p>
   </section>
 </Base>
 <style>
@@ -49,9 +59,26 @@ const facetas = [
 .figura::before { content: ""; position: absolute; inset: 20% 0 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
 .figura img { position: relative; width: 88%; height: auto; display: block; max-height: 460px; object-fit: contain; object-position: bottom; }
 .rejilla2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+
+.servicios h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 400; margin-bottom: 28px; }
+.lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.servicio { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 32px 0; text-decoration: none; color: var(--ink); }
+.servicio + .servicio { padding-left: 28px; border-left: 1px solid var(--linea); }
+.servicio::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--medio); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease; }
+.servicio:hover::before, .servicio:focus-visible::before { transform: scaleX(1); }
+.num { font-size: 64px; line-height: 1; font-weight: 300; color: var(--medio); letter-spacing: -0.04em; }
+.servicio h3 { font-size: 26px; margin: 0; }
+.servicio p { color: var(--suave); margin: 0; flex: 1; }
+.ir { font-weight: 700; margin-top: 8px; }
+.ir span { display: inline-block; transition: transform .25s ease; }
+.servicio:hover .ir span { transform: translateX(6px); }
+
 .botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .correo { overflow-wrap: anywhere; }
-.banda { background: var(--caja); border: 1.5px solid var(--linea); border-left: 6px solid var(--medio); border-radius: 18px; padding: 32px; }
-.banda ul { padding-left: 20px; margin: 0 0 20px; } .banda li { margin-bottom: 8px; max-width: 46em; }
-@media (max-width: 760px) { .cabeza { grid-template-columns: minmax(0, 1fr); gap: 16px; } .figura { grid-row: 1; justify-self: start; max-width: 170px; } .figura img { max-height: 240px; } .entrada { font-size: 19px; } }
+@media (max-width: 760px) {
+  .cabeza { grid-template-columns: minmax(0, 1fr); gap: 16px; } .figura { grid-row: 1; justify-self: start; max-width: 170px; } .figura img { max-height: 240px; } .entrada { font-size: 19px; }
+  .lista { grid-template-columns: minmax(0, 1fr); }
+  .servicio, .servicio + .servicio { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--linea); }
+  .servicio h3 { font-size: 23px; }
+}
 </style>
