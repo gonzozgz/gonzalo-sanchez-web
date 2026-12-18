@@ -7,21 +7,12 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 <Base titulo="IA en salud, con fuentes">
   <section class="ancho heroe">
     <div>
+      <p class="saludo">Hola, soy Gonzalo Sánchez, médico preventivista.</p>
       <h1>IA para tu trabajo en salud, <b>con fuentes</b> y <b>sin datos de pacientes</b></h1>
       <p class="entrada">Recetas gratuitas y en castellano para usar ChatGPT, Gemini, Claude y otras IAs en la consulta, la docencia y la salud pública. Cada una probada en varias IAs y revisada por un médico antes de publicarse.</p>
-      <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('laboratorio/')}>Probar el laboratorio</a></p>
+      <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('formacion/')}>Formación para equipos</a></p>
     </div>
-    <div class="ficha" aria-label="Ejemplo de receta">
-      <span class="etiqueta">Receta · básico</span>
-      <h3>El encargo en 4 partes</h3>
-      <ol>
-        <li><b>Contexto:</b> para quién es y qué sabe ya.</li>
-        <li><b>Tarea:</b> qué quieres, en una frase.</li>
-        <li><b>Resultado:</b> formato y extensión.</li>
-        <li><b>Comprobación:</b> cómo vas a saber que está bien.</li>
-      </ol>
-      <a href={u('biblioteca/el-encargo-en-4-partes/')}>Abrir la receta →</a>
-    </div>
+    <img class="retrato" src={u('gonzalo.jpg')} alt="Gonzalo Sánchez con bata" width="600" height="600" />
   </section>
 
   <section class="ancho">
@@ -38,10 +29,9 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   </section>
 
   <section class="ancho quien">
-    <img class="foto grande" src={u('gonzalo.jpg')} alt="Gonzalo Sánchez con bata" width="160" height="160" />
+    <h2>Quién soy</h2>
     <div>
-      <h2>Quién soy</h2>
-      <p>Soy Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública en un hospital de Bilbao y profesor en la Universidad de Deusto. Divulgo sobre vacunas, prevención e inteligencia artificial en salud.</p>
+      <p>Soy médico especialista en Medicina Preventiva y Salud Pública en un hospital de Bilbao y profesor en la Universidad de Deusto. Divulgo sobre vacunas, prevención e inteligencia artificial en salud.</p>
       <p>Uso la IA a diario y la reviso como reviso un artículo: con fuentes y sin creérmela a la primera. Aquí comparto lo que me funciona, con sus límites.</p>
       <p class="redes">{REDES.map((r) => <a href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
     </div>
@@ -59,19 +49,15 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 </Base>
 
 <style>
-.heroe { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 40px; }
+.heroe { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 48px; }
+.saludo { font-weight: 700; font-size: 19px; margin: 0 0 14px; }
 .entrada { font-size: 20px; color: var(--suave); max-width: 38em; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
-.heroe { padding-bottom: 24px; }
-.ficha { background: var(--cian); color: #fff; border-radius: 18px; padding: 28px; transform: rotate(1.5deg); }
-.ficha .etiqueta { color: var(--claro); border-color: rgba(180,255,255,.4); }
-.ficha h3 { margin-top: 12px; }
-.ficha ol { padding-left: 20px; } .ficha li { margin-bottom: 6px; }
-.ficha a { color: var(--claro); font-weight: 700; }
-.quien { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: start; }
-.foto.grande { width: 160px; height: 160px; border-width: 4px; }
+.retrato { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; justify-self: end; }
+.quien { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.quien p:first-child { margin-top: 6px; }
 .banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
 .banda p { color: #d9f6f7; margin: 0; }
 .banda .boton { background: var(--claro); color: var(--cian); }
-@media (max-width: 760px) { .heroe, .quien { grid-template-columns: minmax(0, 1fr); } .ficha { transform: none; } }
+@media (max-width: 760px) { .heroe, .quien { grid-template-columns: minmax(0, 1fr); } .retrato { justify-self: start; max-width: 260px; grid-row: 1; } }
 </style>

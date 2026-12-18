@@ -4,7 +4,6 @@ interface Props { titulo: string; descripcion?: string }
 const { titulo, descripcion = 'IA en salud, en castellano, con fuentes y sin datos de pacientes. Por Gonzalo Sánchez, médico de Medicina Preventiva y Salud Pública.' } = Astro.props;
 const nav = [
   ['biblioteca/', BIBLIOTECA],
-  ['laboratorio/', 'Laboratorio'],
   ['formacion/', 'Formación'],
   ['cursos/', 'Cursos'],
 ];
@@ -90,6 +89,6 @@ a.tarjeta:hover { border-color: var(--acento); }
 .tarjeta p { margin: 0; color: var(--suave); }
 pre { background: var(--caja); border: 1.5px solid var(--linea); border-radius: 12px; padding: 18px; overflow-x: auto; white-space: pre-wrap; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 .aviso { border-left: 4px solid var(--acento); background: var(--caja); padding: 14px 18px; border-radius: 0 12px 12px 0; }
-section { padding: 48px 0; }
+section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
 @media (prefers-reduced-motion: no-preference) { a, .tarjeta { transition: border-color .15s; } }
 </style>

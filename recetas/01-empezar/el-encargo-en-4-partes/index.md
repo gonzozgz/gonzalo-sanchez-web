@@ -15,7 +15,7 @@ fuentes:
 
 ## Para qué sirve
 
-Para cualquier cosa que le pidas a una IA en el trabajo: un resumen, un correo, una tabla, material para una clase. Es la base del resto de recetas y es lo que hace el [laboratorio](../../laboratorio/).
+Para cualquier cosa que le pidas a una IA en el trabajo: un resumen, un correo, una tabla, material para una clase. Es la base del resto de recetas.
 
 ## Las 4 partes
 

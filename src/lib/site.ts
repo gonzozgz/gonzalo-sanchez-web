@@ -13,9 +13,9 @@ export const SECCIONES: Record<string, string> = {
 
 export const REDES = [
   { nombre: 'Instagram', url: 'https://www.instagram.com/gonzalosanchezpreventiva/' },
-  { nombre: 'TikTok', url: 'https://www.tiktok.com/@gonzalosanchezpreventiva' },
-  { nombre: 'YouTube', url: 'https://www.youtube.com/channel/UCPJ2q3YraXXJOz_QK-LIqGg' },
   { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/gonsanchezg/' },
+  { nombre: 'YouTube', url: 'https://www.youtube.com/channel/UCPJ2q3YraXXJOz_QK-LIqGg' },
+  { nombre: 'TikTok', url: 'https://www.tiktok.com/@gonzalosanchezpreventiva' },
 ];
 
 export const u = (p = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
