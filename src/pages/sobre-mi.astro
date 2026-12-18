@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { REDES, u } from '../lib/site';
+const facetas = [
+  ['Resultados en salud', 'Medir el impacto real de cada intervención, recoger la experiencia de los pacientes y llevar esos datos a la gestión sanitaria y por procesos.'],
+  ['Docencia', 'Profesor de Medicina Preventiva y Salud Pública en el grado de Medicina de la Universidad de Deusto.'],
+  ['Tesis doctoral', 'Sobre el cribado de cáncer colorrectal, en la Universidad del País Vasco (UPV/EHU).'],
+  ['Divulgación', 'Vídeos cortos sobre vacunas, IA en salud y prevención, contados con calma y con evidencia.'],
+];
+---
+<Base titulo="Sobre mí" descripcion="Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública, docente y divulgador.">
+  <section class="ancho cabeza">
+    <div>
+      <h1>Sobre <b>mí</b></h1>
+      <p class="entrada">Soy Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública en Osakidetza.</p>
+      <p>Contar cuántas personas se vacunan es relativamente fácil. Lo que intento medir es si después les va mejor: si ingresan menos, si se encuentran mejor. Esa pregunta tiene menos respuestas publicadas de las que uno esperaría.</p>
+      <p>La IA la uso a diario y la reviso como reviso un artículo: con fuentes y sin creérmela a la primera. En el recetario comparto lo que me funciona, con sus límites.</p>
+    </div>
+    <div class="figura"><img src={u('gonzalo-formacion.webp')} alt="Gonzalo Sánchez con bata" width="560" height="1115" /></div>
+  </section>
+  <section class="ancho">
+    <h2>A qué me dedico</h2>
+    <div class="rejilla2">
+      {facetas.map(([t, d]) => <div class="tarjeta"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+  <section class="ancho">
+    <h2>Dónde encontrarme</h2>
+    <p class="botones">{REDES.map((r) => <a class="boton sec" href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
+    <p>¿Una charla, un taller o una colaboración? Mira <a href={u('formacion/')}>formación</a> o escríbeme a <a class="correo" href="mailto:gonzalosanchez.preventiva@gmail.com">gonzalosanchez.preventiva@gmail.com</a>.</p>
+  </section>
+</Base>
+<style>
+.cabeza { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.entrada { font-size: 22px; font-weight: 700; }
+.cabeza p { max-width: 36em; }
+.figura { position: relative; justify-self: end; width: 100%; max-width: 300px; display: flex; justify-content: center; }
+.figura::before { content: ""; position: absolute; inset: 20% 0 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
+.figura img { position: relative; width: 88%; height: auto; display: block; max-height: 460px; object-fit: contain; object-position: bottom; }
+.rejilla2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.correo { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .cabeza { grid-template-columns: minmax(0, 1fr); gap: 16px; } .figura { grid-row: 1; justify-self: start; max-width: 170px; } .figura img { max-height: 240px; } .entrada { font-size: 19px; } }
+</style>

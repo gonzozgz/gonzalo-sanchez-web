@@ -6,6 +6,7 @@ const nav = [
   ['biblioteca/', BIBLIOTECA],
   ['formacion/', 'Formación'],
   ['cursos/', 'Cursos'],
+  ['sobre-mi/', 'Sobre mí'],
 ];
 const ruta = Astro.url.pathname;
 ---
@@ -81,7 +82,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 nav a { text-decoration: none; font-weight: 700; padding: 10px 0; border-bottom: 3px solid transparent; }
 nav a[aria-current] { border-color: var(--acento); }
 main { min-height: 60vh; }
-@media (max-width: 600px) { nav { gap: 0 16px; } nav a { padding: 6px 0; font-size: 16px; } .cab { padding-top: 12px; } }
+@media (max-width: 600px) { nav { gap: 0 14px; } nav a { padding: 6px 0; font-size: 15px; } .cab { padding-top: 12px; } }
 .pie { border-top: 1px solid var(--linea); margin-top: 80px; padding: 28px 0 40px; color: var(--suave); font-size: 15px; }
 .redes { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 700; color: var(--ink); }
 .boton { display: inline-block; background: var(--cian); color: #fff; border: 0; border-radius: 10px; padding: 13px 20px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; }
