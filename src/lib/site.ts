@@ -11,12 +11,11 @@ export const SECCIONES: Record<string, string> = {
   agentes: 'Agentes',
 };
 
-// Pendiente de confirmar con Gonzalo: TikTok, YouTube y LinkedIn.
 export const REDES = [
   { nombre: 'Instagram', url: 'https://www.instagram.com/gonzalosanchezpreventiva/' },
   { nombre: 'TikTok', url: 'https://www.tiktok.com/@gonzalosanchezpreventiva' },
-  { nombre: 'YouTube', url: 'https://www.youtube.com/@gonzalosanchezpreventiva' },
-  { nombre: 'LinkedIn', url: 'https://www.linkedin.com/' },
+  { nombre: 'YouTube', url: 'https://www.youtube.com/channel/UCPJ2q3YraXXJOz_QK-LIqGg' },
+  { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/gonsanchezg/' },
 ];
 
 export const u = (p = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
