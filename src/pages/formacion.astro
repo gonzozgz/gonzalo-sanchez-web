@@ -8,9 +8,11 @@ const servicios = [
   ['Docencia', 'Sesiones para residentes y estudiantes de ciencias de la salud sobre cómo usar la IA con espíritu crítico.'],
 ];
 const temas = [
-  ['01', 'Lo que nunca debes pegar en un chat', 'IA y datos de pacientes: qué es un dato identificable, qué dice el RGPD y cómo trabajar con casos inventados.'],
-  ['02', 'Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.'],
-  ['03', 'Buscar evidencia sin referencias inventadas', 'Qué herramientas citan de verdad, cómo comprobar una referencia en dos minutos y cuándo no fiarse.'],
+  ['01', 'Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.', 'Introducción'],
+  ['02', 'Lo que nunca debes pegar en un chat', 'IA y datos de salud: qué es un dato identificable, qué exige el RGPD y cómo trabajar con casos inventados.', 'Introducción'],
+  ['03', 'Cómo se equivoca un modelo de lenguaje', 'Referencias inventadas, complacencia con quien pregunta y exceso de seguridad. Qué dice la evidencia y cómo detectarlo en tu trabajo.', 'Intermedio'],
+  ['04', 'Agentes de IA en un servicio clínico', 'Qué puede hacer un agente solo, qué necesita supervisión y cómo diseñar un flujo con verificación independiente.', 'Avanzado'],
+  ['05', 'IA, Reglamento europeo y producto sanitario', 'Cuándo una herramienta pasa a ser producto sanitario, qué obliga a tu organización el Reglamento de IA y qué preguntar antes de implantarla.', 'Avanzado'],
 ];
 const faq = [
   ['¿Presencial o en línea?', 'Las dos. Los talleres funcionan mejor en persona, con cada asistente en su ordenador.'],
@@ -37,7 +39,7 @@ const faq = [
   <section class="ancho">
     <h2>Temas de charla</h2>
     <div class="filas">
-      {temas.map(([n, t, d]) => <div class="fila tema"><span class="num">{n}</span><h3>{t}</h3><p>{d}</p></div>)}
+      {temas.map(([n, t, d, nivel]) => <div class="fila tema"><span class="num">{n}</span><h3>{t} <span class="etiqueta">{nivel}</span></h3><p>{d}</p></div>)}
     </div>
     <p class="nota">Si necesitas otro tema de IA en salud, vacunas o prevención, cuéntamelo.</p>
   </section>
@@ -72,6 +74,7 @@ const faq = [
 .fuente { color: var(--suave); font-size: 14px; }
 .fila.tema { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); }
 .nota { color: var(--suave); margin-top: 20px; }
+.tema .etiqueta { letter-spacing: 0; vertical-align: middle; margin-left: 6px; font-size: 12px; }
 @media (max-width: 760px) { .fila.tema { grid-template-columns: minmax(0, 1fr); } }
 .correo { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .figura { display: none; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
