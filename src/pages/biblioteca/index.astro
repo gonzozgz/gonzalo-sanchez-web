@@ -18,10 +18,10 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
     </div>
     <p class="aviso">Antes de nada: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca en una IA</a>.</p>
   </section>
-  {secciones.map((s) => (
+  {secciones.filter((s) => s.recetas.length).map((s) => (
     <section class="ancho">
       <h2>{s.nombre}</h2>
-      {s.recetas.length ? (
+      {(
         <div class="rejilla3">
           {s.recetas.map((r) => (
             <a class="tarjeta" href={u(`biblioteca/${r.id}/`)}>
@@ -31,9 +31,13 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
             </a>
           ))}
         </div>
-      ) : <p class="pronto">Próximamente.</p>}
+      )}
     </section>
   ))}
+  <section class="ancho">
+    <h2>Próximamente</h2>
+    <p class="pronto">{secciones.filter((s) => !s.recetas.length).map((s) => <span class="etiqueta">{s.nombre}</span>)}</p>
+  </section>
 </Base>
 <style>
 .portada { padding: 12px 0 8px; }
@@ -42,6 +46,6 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
 .trae { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .trae li { border-top: 3px solid var(--medio); padding-top: 12px; color: var(--suave); font-size: 16px; }
 .trae b { display: block; color: var(--ink); }
-.pronto { color: var(--suave); }
+.pronto { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 600px) { .sub { font-size: 18px; } .trae { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 </style>
