@@ -25,6 +25,17 @@ const facetas = [
     </div>
   </section>
   <section class="ancho">
+    <div class="banda">
+      <h2>Qué puedo hacer por ti</h2>
+      <ul>
+        <li><b>Ponencias</b> sobre vacunas, prevención e IA en salud, para congresos, jornadas y sesiones.</li>
+        <li><b>Talleres de IA</b> para equipos sanitarios: prácticos, con vuestros casos y sin datos de pacientes.</li>
+        <li><b>Colaboraciones</b> de divulgación con marcas, medios y sociedades científicas, siempre con evidencia detrás.</li>
+      </ul>
+      <p class="botones"><a class="boton" href="mailto:gonzalosanchez.preventiva@gmail.com">Escríbeme</a> <a class="boton sec" href={u('formacion/')}>Ver formación</a></p>
+    </div>
+  </section>
+  <section class="ancho">
     <h2>Dónde encontrarme</h2>
     <p class="botones">{REDES.map((r) => <a class="boton sec" href={r.url} rel="me noopener">{r.nombre}</a>)}</p>
     <p>¿Una charla, un taller o una colaboración? Mira <a href={u('formacion/')}>formación</a> o escríbeme a <a class="correo" href="mailto:gonzalosanchez.preventiva@gmail.com">gonzalosanchez.preventiva@gmail.com</a>.</p>
@@ -40,5 +51,7 @@ const facetas = [
 .rejilla2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .correo { overflow-wrap: anywhere; }
+.banda { background: var(--caja); border: 1.5px solid var(--linea); border-left: 6px solid var(--medio); border-radius: 18px; padding: 32px; }
+.banda ul { padding-left: 20px; margin: 0 0 20px; } .banda li { margin-bottom: 8px; max-width: 46em; }
 @media (max-width: 760px) { .cabeza { grid-template-columns: minmax(0, 1fr); gap: 16px; } .figura { grid-row: 1; justify-self: start; max-width: 170px; } .figura img { max-height: 240px; } .entrada { font-size: 19px; } }
 </style>
