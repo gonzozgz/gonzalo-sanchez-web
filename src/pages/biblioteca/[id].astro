@@ -21,7 +21,7 @@ const d = r.data;
     <h1>{d.titulo}</h1>
     <p class="entrada">{d.resumen}</p>
     <p class="datos">
-      <span class="etiqueta">Nivel {d.nivel}</span>
+      <span class="etiqueta">{d.nivel}</span>
       <span class="etiqueta">{d.herramientas.join(' · ')}</span>
       {d.revisada && <span class="etiqueta">Revisada el {fecha(d.revisada)}</span>}
     </p>

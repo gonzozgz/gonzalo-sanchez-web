@@ -7,8 +7,15 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
 ---
 <Base titulo={BIBLIOTECA}>
   <section class="ancho">
-    <h1>{BIBLIOTECA}: <b>recetas de IA</b> para sanitarios</h1>
-    <p class="entrada">Cada receta trae el texto para pegar en cualquier IA, la versión skill para instalar, un ejemplo con un caso inventado, sus límites y sus fuentes. Gratis.</p>
+    <div class="portada">
+      <h1>{BIBLIOTECA}</h1>
+      <p class="sub">Recetas para usar la IA en tu trabajo sanitario. Gratis y en castellano.</p>
+      <ul class="trae">
+        <li><b>Texto para pegar</b> en ChatGPT, Gemini, Claude o la que uses</li>
+        <li><b>Skill para instalar</b> y no tener que repetirlo</li>
+        <li><b>Fuentes y límites</b> de cada una, revisados por un médico</li>
+      </ul>
+    </div>
     <p class="aviso">Antes de nada: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca en una IA</a>.</p>
   </section>
   {secciones.map((s) => (
@@ -29,8 +36,13 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
   ))}
 </Base>
 <style>
-.entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
+.portada { background: linear-gradient(160deg, var(--cian), #0b5a60); color: #fff; border-radius: 22px; padding: 44px 40px; margin-bottom: 28px; }
+.portada h1 { font-size: clamp(44px, 8vw, 88px); font-weight: 700; color: var(--claro); margin-bottom: 12px; }
+.sub { font-size: 22px; margin: 0 0 24px; max-width: 30em; }
+.trae { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.trae li { border-top: 2px solid rgba(180,255,255,.4); padding-top: 12px; color: #d9f6f7; font-size: 16px; }
+.trae b { display: block; color: #fff; }
 section.ancho { padding-top: 28px; padding-bottom: 28px; }
 .pronto { color: var(--suave); }
-@media (max-width: 600px) { .entrada { font-size: 17px; } }
+@media (max-width: 600px) { .portada { padding: 28px 22px; } .sub { font-size: 18px; } .trae { grid-template-columns: minmax(0, 1fr); } }
 </style>

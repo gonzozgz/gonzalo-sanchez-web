@@ -10,16 +10,29 @@ const cursos = [
   <section class="ancho">
     <span class="etiqueta">Próximamente</span>
     <h1>Cursos cortos, <b>en preparación</b></h1>
-    <p class="entrada">Lecciones breves con vídeo, la receta de la biblioteca y un ejercicio. Si te interesa alguno, dímelo: así sé por cuál empezar.</p>
+    <p class="entrada">Lecciones breves con vídeo, la receta del recetario y un ejercicio.</p>
+    <div class="aviseme">
+      <div>
+        <h2>¿Quieres que te avise?</h2>
+        <p>Escríbeme y dime cuál te interesa. Así sé por cuál empezar.</p>
+      </div>
+      <p class="botones">
+        <a class="boton" href="mailto:gonzalosanchez.preventiva@gmail.com?subject=Av%C3%ADsame%20de%20los%20cursos">Avísame por correo</a>
+        <a class="boton sec" href="https://www.instagram.com/gonzalosanchezpreventiva/">Por Instagram</a>
+      </p>
+    </div>
   </section>
   <section class="ancho">
     <div class="rejilla3">
       {cursos.map(([t, d]) => <div class="tarjeta"><span class="etiqueta">En preparación</span><h3>{t}</h3><p>{d}</p></div>)}
     </div>
-    <p class="cta">¿Quieres que te avise? Escríbeme por <a href="https://www.instagram.com/gonzalosanchezpreventiva/">Instagram</a> y dime cuál te interesa.</p>
   </section>
 </Base>
 <style>
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
-.cta { margin-top: 28px; font-size: 18px; }
+.aviseme { margin-top: 28px; background: linear-gradient(160deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+.aviseme h2 { color: var(--claro); margin-bottom: 6px; } .aviseme p { margin: 0; color: #d9f6f7; }
+.aviseme .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.aviseme .boton { background: var(--claro); color: var(--cian); }
+.aviseme .boton.sec { background: transparent; color: #fff; border: 2px solid var(--claro); }
 </style>
