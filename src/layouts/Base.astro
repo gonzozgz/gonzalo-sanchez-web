@@ -96,6 +96,20 @@ pre { background: var(--caja); border: 1.5px solid var(--linea); border-radius: 
 section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
 .tarjeta .etiqueta { align-self: flex-start; }
 .etiqueta::first-letter { text-transform: uppercase; }
+/* Movimiento: transición suave entre páginas y aparición al hacer scroll. Respeta «reducir movimiento». */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .figura img { animation: entra .9s cubic-bezier(.2,.7,.2,1) both; }
+  .figura::before { animation: crece 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  .tarjeta { transition: transform .25s ease, box-shadow .25s ease; }
+  a.tarjeta:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,52,55,.12); }
+  @supports (animation-timeline: view()) {
+    .tarjeta, section h2, .banda, .trae li { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  }
+}
+@keyframes entra { from { opacity: 0; transform: translateY(40px) scale(.97); } }
+@keyframes crece { from { opacity: 0; transform: scale(.85); } }
+@keyframes aparece { from { opacity: 0; transform: translateY(32px); } }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   section, section.ancho { padding-top: 36px; padding-bottom: 36px; }
