@@ -44,7 +44,7 @@ const ruta = Astro.url.pathname;
 
 <style is:global>
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --cian: #003437; --claro: #b4ffff; --azul: #81cae5; --medio: #72c4e1;
   --bg: light-dark(#fff, #00262a); --ink: light-dark(#003437, #f2fbfb);
   --suave: light-dark(#4a6466, #a9c9cb); --linea: light-dark(rgba(0,52,55,.12), rgba(255,255,255,.14));
@@ -90,5 +90,12 @@ a.tarjeta:hover { border-color: var(--acento); }
 pre { background: var(--caja); border: 1.5px solid var(--linea); border-radius: 12px; padding: 18px; overflow-x: auto; white-space: pre-wrap; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 .aviso { border-left: 4px solid var(--acento); background: var(--caja); padding: 14px 18px; border-radius: 0 12px 12px 0; }
 section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
+.tarjeta .etiqueta { align-self: flex-start; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  section, section.ancho { padding-top: 36px; padding-bottom: 36px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 27px; }
+}
 @media (prefers-reduced-motion: no-preference) { a, .tarjeta { transition: border-color .15s; } }
 </style>

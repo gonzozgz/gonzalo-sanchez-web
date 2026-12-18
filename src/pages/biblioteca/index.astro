@@ -30,6 +30,7 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
 </Base>
 <style>
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
-section { padding: 28px 0; }
+section.ancho { padding-top: 28px; padding-bottom: 28px; }
 .pronto { color: var(--suave); }
+@media (max-width: 600px) { .entrada { font-size: 17px; } }
 </style>

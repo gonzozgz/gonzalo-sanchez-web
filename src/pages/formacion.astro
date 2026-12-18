@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { u } from '../lib/site';
-// shortcut: correo pendiente de que Gonzalo confirme qué dirección publicar
-const CORREO = '';
+const CORREO = 'gonzalosanchez.preventiva@gmail.com';
 const servicios = [
   ['Ponencias', 'Congresos, jornadas y sesiones hospitalarias sobre IA en salud, vacunas y prevención.'],
   ['Talleres para equipos', 'Formación práctica para servicios, hospitales, colegios profesionales y sociedades científicas. El Reglamento europeo de IA pide que quien usa IA en una organización tenga formación suficiente (artículo 4).'],
@@ -45,5 +44,5 @@ const servicios = [
 .hablemos .foto { width: 120px; height: 120px; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; }
 .fuente { color: var(--suave); font-size: 14px; }
-@media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .retrato { justify-self: start; max-width: 240px; } }
+@media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .retrato { justify-self: start; max-width: 180px; grid-row: 1; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
 </style>
