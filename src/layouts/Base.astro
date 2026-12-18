@@ -23,7 +23,7 @@ const ruta = Astro.url.pathname;
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cab">
     <a class="marca" href={u()}>
-      <span class="foto" aria-hidden="true"></span>
+      <img class="foto" src={u('gonzalo.jpg')} alt="" width="44" height="44" />
       <span><strong>Gonzalo Sánchez</strong><small>IA en salud</small></span>
     </a>
     <nav aria-label="Principal">
@@ -73,7 +73,7 @@ h3 { font-size: 22px; letter-spacing: -0.03em; }
 .marca { display: flex; gap: 12px; align-items: center; text-decoration: none; }
 .marca strong { display: block; font-size: 18px; letter-spacing: -0.02em; }
 .marca small { color: var(--suave); font-size: 14px; }
-.foto { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(180deg, var(--azul), var(--medio)); border: 2px solid var(--cian); }
+.foto { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--medio); border: 2px solid var(--cian); }
 nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 nav a { text-decoration: none; font-weight: 700; padding: 10px 0; border-bottom: 3px solid transparent; }
 nav a[aria-current] { border-color: var(--acento); }
