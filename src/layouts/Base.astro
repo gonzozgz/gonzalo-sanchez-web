@@ -107,6 +107,29 @@ section, section.ancho { padding-top: 64px; padding-bottom: 64px; }
     .tarjeta, section h2, .banda, .trae li { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada escalonada del texto de cabecera */
+  .heroe > div > *, .cabeza > div > *, .portada > * { animation: sube .8s cubic-bezier(.2,.7,.2,1) both; }
+  .heroe > div > :nth-child(2), .cabeza > div > :nth-child(2), .portada > :nth-child(2) { animation-delay: .12s; }
+  .heroe > div > :nth-child(3), .cabeza > div > :nth-child(3), .portada > :nth-child(3) { animation-delay: .24s; }
+  .heroe > div > :nth-child(4) { animation-delay: .36s; }
+  @supports (animation-timeline: scroll()) {
+    /* Toques juguetones ligados al scroll */
+    .figura::before { animation: arco linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
+    .figura img { animation: entra .9s cubic-bezier(.2,.7,.2,1) both, flota linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 600px; }
+    .rejilla3 .tarjeta:nth-child(odd) { animation-name: gira-izq; } .rejilla3 .tarjeta:nth-child(even) { animation-name: gira-der; }
+    .portada h1 { animation: desliza linear both; animation-timeline: scroll(root); animation-range: 0 400px; }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: 4px; background: var(--medio); transform-origin: 0 50%; z-index: 10; animation: progreso linear both; animation-timeline: scroll(root); }
+  }
+}
+.figura { overflow-x: clip; }
+@keyframes sube { from { opacity: 0; transform: translateY(24px); } }
+@keyframes arco { to { transform: scale(1.12) rotate(-6deg); border-radius: 46% 54% 8% 8%; } }
+@keyframes flota { to { transform: translateY(-36px); } }
+@keyframes gira-izq { from { opacity: 0; transform: translateY(40px) rotate(-3deg); } }
+@keyframes gira-der { from { opacity: 0; transform: translateY(40px) rotate(3deg); } }
+@keyframes desliza { to { transform: translateX(-4%); letter-spacing: -0.06em; } }
+@keyframes progreso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes entra { from { opacity: 0; transform: translateY(40px) scale(.97); } }
 @keyframes crece { from { opacity: 0; transform: scale(.85); } }
 @keyframes aparece { from { opacity: 0; transform: translateY(32px); } }
