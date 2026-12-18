@@ -29,6 +29,16 @@ const servicios = [
   </section>
 
   <section class="ancho">
+    <h2>Cómo he llegado aquí</h2>
+    <ol class="etapas">
+      <li><b>2019</b><span>Acabo Medicina</span></li>
+      <li><b>2023</b><span>Empiezo la tesis doctoral y a usar la IA en el trabajo</span></li>
+      <li><b>2024</b><span>Termino la especialidad y empiezo a dar clase en la universidad</span></li>
+      <li><b>2026</b><span>Abro @gonzalosanchezpreventiva y publico el Recetario IA</span></li>
+    </ol>
+  </section>
+
+  <section class="ancho">
     <h2>A qué me dedico</h2>
     <ol class="hitos">
       {hitos.map(([t, d]) => <li class="hito"><h3>{t}</h3><p>{d}</p></li>)}
@@ -77,6 +87,12 @@ const servicios = [
 } }
 @keyframes baja { from { transform: scaleY(0); } }
 
+.etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.etapas li { padding: 20px 20px 0 0; position: relative; }
+.etapas li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--medio); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--medio); }
+.etapas b { display: block; font-size: 44px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: var(--medio); margin-bottom: 8px; }
+.etapas span { color: var(--suave); }
+@media (max-width: 760px) { .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; border-top: 0; } .etapas li { border-top: 2px solid var(--ink); } }
 .servicios h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 400; margin-bottom: 28px; }
 .botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .correo { overflow-wrap: anywhere; }
