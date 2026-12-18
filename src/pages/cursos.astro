@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { u } from '../lib/site';
+import Aviso from '../components/Aviso.astro';
 const cursos = [
   ['Pedir bien a la IA', 'Cómo hacer un encargo que la IA entienda y tú puedas comprobar.'],
   ['Evidencia con IA sin perder la tarde', 'Buscar, leer y resumir artículos con herramientas de IA, y saber cuándo no fiarse.'],
@@ -12,18 +12,7 @@ const cursos = [
     <span class="etiqueta">Próximamente</span>
     <h1>Cursos cortos, <b>en preparación</b></h1>
     <p class="entrada">Lecciones breves con vídeo, la receta del recetario y un ejercicio.</p>
-    <div class="aviseme">
-      <div>
-        <h2>¿Quieres que te avise?</h2>
-        <p>Deja tu correo y te escribo cuando abra el primero. Nada más.</p>
-      </div>
-      <form class="lista" id="lista">
-        <label class="oculto" for="correo">Tu correo</label>
-        <input id="correo" name="correo" type="email" required placeholder="tu@correo.com" autocomplete="email" />
-        <button class="boton" type="submit">Avísame</button>
-        <label class="consiente"><input type="checkbox" required /> Acepto que Gonzalo Sánchez use mi correo solo para avisarme de cursos y novedades. Puedo darme de baja cuando quiera. <a href={u('privacidad/')}>Política de privacidad</a>.</label>
-      </form>
-    </div>
+    <div class="hueco"><Aviso /></div>
   </section>
   <section class="ancho">
     <div class="rejilla3">
@@ -31,23 +20,7 @@ const cursos = [
     </div>
   </section>
 </Base>
-<script>
-  // shortcut: sin servicio de listas aún, el alta llega por correo; cambiar al formulario de MailerLite cuando exista la cuenta
-  document.getElementById('lista')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const correo = (document.getElementById('correo') as HTMLInputElement).value;
-    location.href = 'mailto:gonzalosanchez.preventiva@gmail.com?subject=' + encodeURIComponent('Avísame de los cursos') + '&body=' + encodeURIComponent('Quiero que me aviséis de los cursos en: ' + correo + '\nHe leído y acepto la política de privacidad.');
-  });
-</script>
 <style>
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
-.aviseme { margin-top: 28px; background: linear-gradient(160deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-.aviseme h2 { color: var(--claro); margin-bottom: 6px; } .aviseme p { margin: 0; color: #d9f6f7; }
-.lista { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; flex: 1 1 340px; max-width: 520px; }
-.lista input[type=email] { font: inherit; padding: 12px 14px; border-radius: 10px; border: 0; min-height: 44px; }
-.consiente { grid-column: 1 / -1; font-size: 13px; color: #d9f6f7; display: block; }
-.consiente input { width: 16px; height: 16px; margin: 0 6px 0 0; vertical-align: -3px; } .consiente a { color: var(--claro); }
-.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.aviseme .boton { background: var(--claro); color: var(--cian); }
-.aviseme .boton.sec { background: transparent; color: #fff; border: 2px solid var(--claro); }
+.hueco { margin-top: 28px; }
 </style>

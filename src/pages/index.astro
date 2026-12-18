@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Aviso from '../components/Aviso.astro';
 import { getCollection } from 'astro:content';
 import { BIBLIOTECA, u } from '../lib/site';
 const recetas = (await getCollection('recetas')).slice(0, 3);
@@ -34,6 +35,10 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
         </a>
       ))}
     </div>
+  </section>
+
+  <section class="ancho">
+    <Aviso claro titulo="Recetas nuevas, en tu correo" texto="Te aviso cuando publique una receta nueva o abra un curso. Sin publicidad." />
   </section>
 
   <section class="ancho">
