@@ -26,7 +26,7 @@ const partes = [
     <div class="salida" aria-live="polite">
       <h2>Tu encargo</h2>
       <p id="alerta" class="aviso" hidden></p>
-      <pre id="resultado">Aquí aparecerá tu encargo listo para copiar.</pre>
+      <pre id="encargo">Aquí aparecerá tu encargo listo para copiar.</pre>
       <button class="boton sec" id="copiar" type="button">Copiar</button>
       <p class="nota">Más contexto: <a href={u('biblioteca/el-encargo-en-4-partes/')}>la receta del encargo en 4 partes</a>.</p>
     </div>
@@ -46,7 +46,7 @@ const partes = [
   const ids = ['contexto', 'tarea', 'resultado', 'comprobacion'];
   const titulos = ['Contexto', 'Tarea', 'Resultado y formato', 'Cómo lo voy a comprobar'];
   const $ = (id: string) => document.getElementById(id) as HTMLTextAreaElement;
-  const salida = document.getElementById('resultado')!;
+  const salida = document.getElementById("encargo")!;
   const alerta = document.getElementById('alerta')!;
 
   document.getElementById('form')!.addEventListener('submit', (e) => {

@@ -8,7 +8,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   <section class="ancho heroe">
     <div>
       <h1>IA para tu trabajo en salud, <b>con fuentes</b> y <b>sin datos de pacientes</b></h1>
-      <p class="entrada">Recetas gratuitas y en castellano para usar ChatGPT, Gemini, Claude y otras IAs en la consulta, la docencia y la salud pública. Cada una probada y revisada por un médico.</p>
+      <p class="entrada">Recetas gratuitas y en castellano para usar ChatGPT, Gemini, Claude y otras IAs en la consulta, la docencia y la salud pública. Cada una probada en varias IAs y revisada por un médico antes de publicarse.</p>
       <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('laboratorio/')}>Probar el laboratorio</a></p>
     </div>
     <div class="ficha" aria-label="Ejemplo de receta">
@@ -61,7 +61,8 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 <style>
 .heroe { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 40px; }
 .entrada { font-size: 20px; color: var(--suave); max-width: 38em; }
-.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
+.heroe { padding-bottom: 24px; }
 .ficha { background: var(--cian); color: #fff; border-radius: 18px; padding: 28px; transform: rotate(1.5deg); }
 .ficha .etiqueta { color: var(--claro); border-color: rgba(180,255,255,.4); }
 .ficha h3 { margin-top: 12px; }
