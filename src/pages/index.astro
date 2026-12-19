@@ -15,12 +15,48 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
     <div class="figura"><img src={u('gonzalo-recorte.webp')} alt="Gonzalo Sánchez con bata" width="700" height="828" /></div>
   </section>
 
+  <div class="cinta">
+    {[0, 1].map((i) => (
+      <ul aria-hidden={i ? 'true' : undefined}>
+        {['ChatGPT', 'Gemini', 'Claude', 'Con fuentes', 'Con sus límites', 'Sin datos de pacientes', 'En castellano', 'Gratis'].map((t) => <li>{t}</li>)}
+      </ul>
+    ))}
+  </div>
+
   <section class="ancho">
     <h2>Qué hay aquí</h2>
     <div class="filas">
       <a class="fila" href={u('biblioteca/')}><span class="num">01</span><h3>{BIBLIOTECA}</h3><p>Textos listos para copiar y pegar en tu IA, con un ejemplo, sus límites y sus fuentes. Gratis.</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
       <a class="fila" href={u('formacion/')}><span class="num">02</span><h3>Formación</h3><p>Ponencias y talleres para equipos sanitarios que quieren usar la IA con método.</p><span class="ir">Ver <span aria-hidden="true">→</span></span></a>
       <a class="fila" href={u('cursos/')}><span class="num">03</span><h3>Cursos</h3><p>Lecciones cortas, en preparación. Deja tu correo y te aviso cuando abra el primero.</p><span class="ir">Apuntarme <span aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+
+  <section class="ancho pasos">
+    <div class="pasos-fijo">
+      <h2>Cómo se usa una receta</h2>
+      <ol>
+        <li>
+          <span class="n">01</span><h3>Elige una receta</h3>
+          <p>Cada una resuelve una tarea concreta y dice con qué IA se ha probado.</p>
+          <div class="hoja" aria-hidden="true"><span class="etiqueta">Básico</span><strong>El encargo en 4 partes</strong><span>Contexto, tarea, resultado y cómo lo vas a comprobar.</span></div>
+        </li>
+        <li>
+          <span class="n">02</span><h3>Copia el texto</h3>
+          <p>Cambia lo que va entre corchetes por tu caso. Siempre con casos inventados.</p>
+          <div class="hoja mono" aria-hidden="true"><span>## Contexto</span><span><mark>[Para quién es y qué tienes delante]</mark></span><span>## Tarea</span><span><mark>[Qué quieres, en una frase]</mark></span><span>## Cómo lo voy a comprobar</span><span><mark>[Fuentes con enlace]</mark></span></div>
+        </li>
+        <li>
+          <span class="n">03</span><h3>Pégalo en tu IA</h3>
+          <p>En un chat nuevo de ChatGPT, Gemini o Claude. Vale la que ya uses.</p>
+          <div class="hoja" aria-hidden="true"><span class="chat">Contexto: soy médica de familia y doy una charla de 20 minutos a pacientes mayores de 65 años…</span><span class="pildoras"><i>ChatGPT</i><i>Gemini</i><i>Claude</i></span></div>
+        </li>
+        <li>
+          <span class="n">04</span><h3>Comprueba la respuesta</h3>
+          <p>Cada receta trae sus límites y sus fuentes para que revises lo que te devuelve antes de usarlo.</p>
+          <div class="hoja lista" aria-hidden="true"><span>Abre cada enlace</span><span>Busca la frase literal de cada cifra</span><span>Lo que no puedas comprobar, fuera</span></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -45,7 +81,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
     <div class="banda">
       <div>
         <h2>¿Una charla o un taller para tu equipo?</h2>
-        <p>Para hospitales, colegios profesionales y sociedades científicas. Con vuestros casos y sin datos de pacientes.</p>
+        <p>Para hospitales, colegios profesionales y sociedades científicas. Con ejemplos de vuestro día a día y sin datos de pacientes.</p>
       </div>
       <a class="boton" href={u('formacion/')}>Ver formación</a>
     </div>
@@ -62,5 +98,52 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
 .banda p { color: #d9f6f7; margin: 0; }
 .banda .boton { background: var(--claro); color: var(--cian); }
+/* Cinta que se mueve sola */
+.cinta { display: flex; overflow: hidden; border-bottom: 1px solid var(--linea); background: var(--bg); padding: 18px 0; }
+.cinta ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.cinta li { white-space: nowrap; font-size: clamp(20px, 2.6vw, 30px); font-weight: 300; letter-spacing: -0.03em; padding: 0 22px; display: flex; align-items: center; gap: 44px; }
+.cinta li::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--medio); }
+@media (prefers-reduced-motion: no-preference) { .cinta ul { animation: cinta 36s linear infinite; } .cinta:hover ul { animation-play-state: paused; } }
+@keyframes cinta { to { transform: translateX(-100%); } }
+/* Cómo se usa una receta: en móvil va en lista; en ordenador se queda fija y cambia por pasos */
+.pasos ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.pasos li { padding: 22px 0; border-bottom: 1px solid var(--linea); }
+.pasos .n { font-size: 15px; font-weight: 700; color: var(--medio); letter-spacing: .04em; }
+.pasos h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 2px 0 6px; }
+.pasos p { margin: 0; color: var(--suave); max-width: 30em; }
+.hoja { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 16px; background: var(--bg); border: 1.5px solid var(--cian); border-radius: 14px; padding: 22px; box-shadow: 8px 8px 0 var(--claro); max-width: 460px; }
+.hoja strong { font-size: 24px; letter-spacing: -0.03em; line-height: 1.1; }
+.hoja > span { color: var(--suave); }
+.hoja.mono { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; gap: 2px; }
+.hoja mark { background: var(--claro); color: var(--cian); padding: 0 .2em; }
+.hoja .chat { border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 14px; color: var(--ink); align-self: stretch; }
+.pildoras { display: flex; flex-wrap: wrap; gap: 8px; }
+.pildoras i { font-style: normal; font-size: 13px; font-weight: 700; border: 1.5px solid var(--linea); border-radius: 999px; padding: 3px 10px; }
+.hoja.lista > span { color: var(--ink); font-weight: 700; display: flex; gap: 10px; align-items: center; }
+.hoja.lista > span::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cian); color: #fff; font-size: 14px; display: grid; place-items: center; }
+@keyframes paso { 0%, 100% { opacity: .28; } 12%, 88% { opacity: 1; } }
+@keyframes paso-1 { 0%, 88% { opacity: 1; } 100% { opacity: .28; } }
+@keyframes paso-4 { 0% { opacity: .28; } 12%, 100% { opacity: 1; } }
+@keyframes hoja { 0% { opacity: 0; transform: translateY(28px); } 12%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes hoja-1 { 0%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes hoja-4 { 0% { opacity: 0; transform: translateY(28px); } 12%, 100% { opacity: 1; transform: none; } }
 @media (max-width: 760px) { .heroe { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; } .figura { justify-self: start; max-width: 200px; grid-row: 1; } .entrada { font-size: 18px; } }
+</style>
+<!-- En línea: el minificador mete animation-timeline dentro de `animation` y lo rompe -->
+<style is:inline>
+@media (min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pasos { height: 340vh; view-timeline: --pasos block; }
+    .pasos-fijo { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    .pasos ol { position: relative; width: 48%; }
+    .pasos li { animation: paso linear both; animation-timeline: --pasos; }
+    .pasos .hoja { position: absolute; left: 116%; top: 50%; translate: 0 -50%; width: 88%; margin: 0; animation: hoja linear both; animation-timeline: --pasos; }
+    .pasos li:nth-child(1), .pasos li:nth-child(1) .hoja { animation-range: contain 0% contain 25%; }
+    .pasos li:nth-child(2), .pasos li:nth-child(2) .hoja { animation-range: contain 25% contain 50%; }
+    .pasos li:nth-child(3), .pasos li:nth-child(3) .hoja { animation-range: contain 50% contain 75%; }
+    .pasos li:nth-child(4), .pasos li:nth-child(4) .hoja { animation-range: contain 75% contain 100%; }
+    .pasos li:first-child { animation-name: paso-1; } .pasos li:first-child .hoja { animation-name: hoja-1; }
+    .pasos li:last-child { animation-name: paso-4; } .pasos li:last-child .hoja { animation-name: hoja-4; }
+  }
+}
 </style>
