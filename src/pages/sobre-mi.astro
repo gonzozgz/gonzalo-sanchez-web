@@ -2,13 +2,20 @@
 import Base from '../layouts/Base.astro';
 import { REDES, u } from '../lib/site';
 const CORREO = 'gonzalosanchez.preventiva@gmail.com';
+const F = u('formacion/'), R = u('biblioteca/');
 const hitos = [
-  ['Uso la IA a diario', 'Para buscar evidencia, leer artículos con ojo crítico, preparar clases y redactar. Le pido las fuentes y las compruebo antes de dar nada por bueno.'],
-  ['Monto mis propios agentes y skills', 'Flujos de trabajo que buscan fuentes, verifican citas y preparan borradores. Lo que funciona acaba en el Recetario IA para que lo uses tú.'],
-  ['Investigo con ella', 'En mi tesis doctoral me apoyo en la IA para programar los análisis estadísticos en R y para revisarlos. Las decisiones y la interpretación son mías.'],
-  ['Lo cuento en redes', 'Guiones, carruseles y vídeos sobre IA en salud, vacunas y prevención. Cada dato va verificado antes de publicarse.'],
-  ['Doy clase en la universidad', 'Soy profesor de Medicina Preventiva y Salud Pública en el grado de Medicina.'],
-  ['Hablo en ponencias y congresos', 'Sesiones para sanitarios sobre cómo usar la IA en el trabajo sin perder rigor.'],
+  ['Trabajo diario', 'Uso la IA a diario y abro siempre la fuente',
+    'Busco evidencia, leo artículos, preparo clases y redacto con ella. Me ahorra horas cada semana, pero ningún dato sale de mi mesa sin que yo haya abierto el artículo original. El motivo está medido: en un estudio, GPT-4 inventó el 18 % de las referencias bibliográficas que generó (<a href="https://doi.org/10.1038/s41598-023-41032-5">Walters y Wilder, 2023</a>). Los modelos de hoy fallan menos, y por ello es más fácil bajar la guardia.'],
+  ['Agentes y skills', 'Monto mis propios agentes, con un revisor que no ha visto el borrador',
+    `Un agente es una IA con herramientas y un encargo de varios pasos; las skills son las instrucciones que le dejo escritas para cada tarea. Los míos buscan las fuentes, preparan un borrador y lo pasan a un segundo revisor que solo recibe el texto y las fuentes, porque un modelo tiende a puntuar mejor lo que ha escrito él mismo (<a href="https://arxiv.org/abs/2404.13076">Panickssery et al., 2024</a>). Lo que funciona acaba en el <a href="${R}">Recetario IA</a> para que lo uses tú.`],
+  ['Investigación', 'En la tesis, la IA programa y yo decido',
+    'Me apoyo en ella para escribir y revisar el código de R de los análisis estadísticos. El diseño del estudio, la elección del modelo y la interpretación son míos, y cada cifra del manuscrito se coteja con la salida del análisis antes de entregarlo.'],
+  ['Divulgación', 'Lo cuento en redes, con la fuente delante',
+    'Publico vídeos y carruseles sobre IA en salud, vacunas y prevención en Instagram, LinkedIn, YouTube y TikTok. Cada guion pasa una verificación de datos antes de grabarse y cada cifra lleva su fuente. Si un dato no se puede comprobar, no se publica.'],
+  ['Docencia', 'Doy clase en la universidad',
+    'Desde 2024 soy profesor de Medicina Preventiva y Salud Pública en el grado de Medicina. Dar clase me obliga a explicar cada idea hasta que se entiende a la primera, y con ese mismo criterio escribo las recetas.'],
+  ['Ponencias', 'Hablo en sesiones y congresos',
+    `Sesiones para sanitarios sobre cómo usar la IA en el trabajo sin perder rigor: qué pedirle, qué no pegar nunca en un chat y cómo comprobar lo que responde. Los temas que ofrezco están en <a href="${F}">Formación</a>.`],
 ];
 const servicios = [
   { n: '01', t: 'Ponencias', d: 'Una charla para tu congreso, jornada o sesión clínica. Sobre IA en salud, vacunas o prevención, con datos y con ejemplos de consulta.', asunto: 'Ponencia' },
@@ -38,10 +45,13 @@ const servicios = [
     </ol>
   </section>
 
-  <section class="ancho">
-    <h2>A qué me dedico</h2>
+  <section class="ancho dedico">
+    <div class="dedico-fijo">
+      <h2>A qué me dedico</h2>
+      <p>Qué hago con la IA cada día y qué reglas sigo para fiarme del resultado.</p>
+    </div>
     <ol class="hitos">
-      {hitos.map(([t, d]) => <li class="hito"><h3>{t}</h3><p>{d}</p></li>)}
+      {hitos.map(([k, t, d]) => <li class="hito"><span class="clave">{k}</span><div><h3>{t}</h3><p set:html={d} /></div></li>)}
     </ol>
   </section>
 
@@ -74,18 +84,17 @@ const servicios = [
 .figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
 .figura img { position: relative; width: 92%; height: auto; display: block; }
 
-/* Línea que une los hitos; cada punto se rellena al entrar en pantalla */
-.hitos { list-style: none; margin: 0; padding: 0 0 0 36px; position: relative; max-width: 760px; }
-.hitos::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; background: var(--linea); }
-.hito { position: relative; padding: 0 0 36px; }
-.hito:last-child { padding-bottom: 0; }
-.hito::before { content: ""; position: absolute; left: -36px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--medio); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--medio); }
-.hito h3 { font-size: 26px; margin-bottom: 6px; }
-.hito p { margin: 0; color: var(--suave); }
-@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
-  .hitos::before { background: var(--medio); transform-origin: 50% 0; animation: baja linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
-} }
-@keyframes baja { from { transform: scaleY(0); } }
+/* A qué me dedico: título fijo a la izquierda y texto largo a la derecha, sin puntos ni línea (eso es la trayectoria) */
+.dedico { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px 56px; align-items: start; }
+.dedico-fijo { position: sticky; top: 32px; }
+.dedico-fijo p { margin: 0; color: var(--suave); }
+.hitos { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.hito { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px; padding: 30px 0; border-bottom: 1px solid var(--linea); }
+.clave { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--suave); padding-top: 8px; }
+.hito h3 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.08; margin-bottom: 12px; }
+.hito p { margin: 0; max-width: 36em; }
+@media (max-width: 900px) { .dedico { grid-template-columns: minmax(0, 1fr); } .dedico-fijo { position: static; } }
+@media (max-width: 600px) { .hito { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } .clave { padding: 0; } .hito h3 { margin-bottom: 8px; } }
 
 .etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
 .etapas::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink); transform-origin: 0 50%; }
@@ -117,6 +126,5 @@ const servicios = [
 .correo { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .cabeza { grid-template-columns: minmax(0, 1fr); gap: 16px; } .figura { grid-row: 1; justify-self: start; max-width: 200px; } .entrada { font-size: 19px; }
-  .hito h3 { font-size: 22px; }
 }
 </style>
