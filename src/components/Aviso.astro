@@ -1,19 +1,22 @@
 ---
 // Bloque para dejar el correo. Se usa en Inicio y en Cursos.
 import { u } from '../lib/site';
-interface Props { titulo?: string; texto?: string; claro?: boolean }
-const { titulo = '¿Quieres que te avise?', texto = 'Deja tu correo y te escribo cuando abra el primero. Nada más.' , claro = false } = Astro.props;
+interface Props { titulo?: string; texto?: string; claro?: boolean; tema?: 'recetas' | 'cursos' }
+// Dos listas distintas: «recetas» (receta nueva) y «cursos» (aviso de apertura). Cada una promete solo lo suyo.
+const { tema = 'cursos', claro = false } = Astro.props;
+const T = { recetas: { titulo: 'Recetas nuevas, en tu correo', texto: 'Un correo cuando publique una receta nueva. Sin publicidad.', asunto: 'Avísame de recetas nuevas', que: 'recetas nuevas' }, cursos: { titulo: 'Aviso del primer curso', texto: 'Un solo correo, cuando abra el primer curso. Las recetas son aparte.', asunto: 'Avísame del primer curso', que: 'la apertura de los cursos' } }[tema];
+const { titulo = T.titulo, texto = T.texto } = Astro.props;
 ---
 <div class:list={["aviseme", { claro }]}>
   <div>
     <h2>{titulo}</h2>
     <p>{texto}</p>
   </div>
-  <form class="lista" id="lista">
+  <form class="lista" id="lista" data-asunto={T.asunto}>
     <label class="oculto" for="correo">Tu correo</label>
     <input id="correo" name="correo" type="email" required placeholder="tu@correo.com" autocomplete="email" />
     <button class="boton" type="submit">Avísame</button>
-    <label class="consiente"><input type="checkbox" required /> Acepto que Gonzalo Sánchez use mi correo solo para avisarme de cursos y novedades. Puedo darme de baja cuando quiera. <a href={u('privacidad/')}>Política de privacidad</a>.</label>
+    <label class="consiente"><input type="checkbox" required /> Acepto que Gonzalo Sánchez use mi correo solo para avisarme de {T.que}. Puedo darme de baja cuando quiera. <a href={u('privacidad/')}>Política de privacidad</a>.</label>
   </form>
 </div>
 <script>
@@ -21,7 +24,7 @@ const { titulo = '¿Quieres que te avise?', texto = 'Deja tu correo y te escribo
   document.getElementById('lista')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const correo = (document.getElementById('correo') as HTMLInputElement).value;
-    location.href = 'mailto:gonzalosanchez.preventiva@gmail.com?subject=' + encodeURIComponent('Avísame de los cursos') + '&body=' + encodeURIComponent('Quiero que me aviséis de los cursos en: ' + correo + '\nHe leído y acepto la política de privacidad.');
+    location.href = 'mailto:gonzalosanchez.preventiva@gmail.com?subject=' + encodeURIComponent(e.target.dataset.asunto) + '&body=' + encodeURIComponent(e.target.dataset.asunto + ' en: ' + correo + '\nHe leído y acepto la política de privacidad.');
   });
 </script>
 <style>

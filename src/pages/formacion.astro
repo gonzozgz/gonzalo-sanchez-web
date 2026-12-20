@@ -7,6 +7,11 @@ const servicios = [
   ['Talleres para equipos', 'Práctica con ordenador para servicios, hospitales, colegios profesionales y sociedades científicas. El Reglamento europeo de IA pide que quien usa IA en una organización tenga formación suficiente (artículo 4).'],
   ['Docencia', 'Sesiones para residentes y estudiantes de ciencias de la salud sobre cómo usar la IA con espíritu crítico.'],
 ];
+const formatos = [
+  ['Charla', '45–60 minutos', 'Congresos, jornadas y sesiones clínicas.', 'Una idea central con evidencia, demostración en directo y turno de preguntas. Para auditorios de cualquier tamaño.'],
+  ['Taller práctico', '2–3 horas', 'Servicios hospitalarios, sociedades científicas y colegios profesionales.', 'Cada asistente en su ordenador, con casos inventados de vuestro día a día. Hasta unas 25 personas.'],
+  ['Sesión docente', 'Por sesiones', 'Residentes, grado y posgrado de ciencias de la salud.', 'Ejercicios con rúbrica para aprender a pedir, verificar y citar. Se integra en vuestra asignatura o programa.'],
+];
 const temas = [
   ['01', 'Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.', 'Introducción'],
   ['02', 'Lo que nunca debes pegar en un chat', 'IA y datos de salud: qué es un dato identificable, qué exige el RGPD y cómo trabajar con casos inventados.', 'Introducción'],
@@ -21,7 +26,7 @@ const faq = [
   ['¿Se usan datos de pacientes?', 'Nunca. Es la primera regla del taller y la primera que se enseña.'],
 ];
 ---
-<Base titulo="Formación">
+<Base titulo="Formación" descripcion="Ponencias y talleres de IA para hospitales, sociedades científicas y docencia sanitaria. Con ejemplos de tu servicio, fuentes y sin datos de pacientes." imagen="gonzalo-formacion.webp">
   <section class="ancho cabeza">
     <div>
       <h1>Formación en IA para <b>equipos sanitarios</b></h1>
@@ -34,6 +39,13 @@ const faq = [
     <div class="rejilla3">
       {servicios.map(([t, d]) => <div class="tarjeta"><h3>{t}</h3><p>{d}</p></div>)}
     </div>
+  </section>
+  <section class="ancho">
+    <h2>Formatos</h2>
+    <div class="filas">
+      {formatos.map(([t, dur, para, d], i) => <div class="fila tema"><span class="num">0{i + 1}</span><h3>{t} <span class="etiqueta">{dur}</span></h3><p><b>Para:</b> {para} {d}</p></div>)}
+    </div>
+    <p class="nota">Todos incluyen: ejemplos de vuestro servicio, material en abierto del <a href={u('biblioteca/')}>Recetario IA</a>, fuentes de cada afirmación y cero datos de pacientes.</p>
   </section>
   <section class="ancho">
     <h2>Temas de charla</h2>

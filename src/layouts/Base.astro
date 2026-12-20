@@ -1,7 +1,7 @@
 ---
 import { BIBLIOTECA, REDES, u } from '../lib/site';
-interface Props { titulo: string; descripcion?: string }
-const { titulo, descripcion = 'IA en salud, en castellano, con fuentes y sin datos de pacientes. Por Gonzalo Sánchez, médico de Medicina Preventiva y Salud Pública.' } = Astro.props;
+interface Props { titulo: string; descripcion?: string; imagen?: string }
+const { titulo, imagen = 'gonzalo.jpg', descripcion = 'IA en salud, en castellano, con fuentes y sin datos de pacientes. Por Gonzalo Sánchez, médico de Medicina Preventiva y Salud Pública.' } = Astro.props;
 const nav = [
   ['biblioteca/', BIBLIOTECA],
   ['formacion/', 'Formación'],
@@ -9,6 +9,14 @@ const nav = [
   ['sobre-mi/', 'Sobre mí'],
 ];
 const ruta = Astro.url.pathname;
+const canonica = new URL(ruta, Astro.site).href;
+const og = new URL(u(imagen), Astro.site).href;
+const raiz = new URL(u(), Astro.site).href;
+const esInicio = ruta === u();
+const jsonld = esInicio ? { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Person', '@id': raiz + '#gonzalo', name: 'Gonzalo Sánchez', jobTitle: 'Médico especialista en Medicina Preventiva y Salud Pública', url: raiz, image: og, sameAs: REDES.map((r) => r.url) },
+  { '@type': 'WebSite', '@id': raiz + '#web', url: raiz, name: 'Gonzalo Sánchez · IA en salud', inLanguage: 'es', publisher: { '@id': raiz + '#gonzalo' } },
+] } : null;
 ---
 <!doctype html>
 <html lang="es">
@@ -17,6 +25,16 @@ const ruta = Astro.url.pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{titulo} · Gonzalo Sánchez</title>
   <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonica} />
+  <meta property="og:type" content={esInicio ? 'website' : 'article'} />
+  <meta property="og:site_name" content="Gonzalo Sánchez" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content={`${titulo} · Gonzalo Sánchez`} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={canonica} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
 </head>
 <body>
@@ -86,7 +104,7 @@ const ruta = Astro.url.pathname;
 <style is:global>
 :root {
   color-scheme: light;
-  --cian: #003437; --claro: #b4ffff; --azul: #81cae5; --medio: #72c4e1;
+  --cian: #003437; --claro: #b4ffff; --azul: #81cae5; --medio: #72c4e1; --num: light-dark(#2a8aa8, #72c4e1);
   --bg: light-dark(#fff, #00262a); --ink: light-dark(#003437, #f2fbfb);
   --suave: light-dark(#4a6466, #a9c9cb); --linea: light-dark(rgba(0,52,55,.12), rgba(255,255,255,.14));
   --caja: light-dark(#f3fbfc, #003437); --acento: light-dark(#003437, #b4ffff);
@@ -150,7 +168,7 @@ main > section:first-child, main > article > header { background: var(--caja); b
 a.fila:hover, a.fila:focus-visible { padding-left: 28px; }
 a.fila:hover::before, a.fila:focus-visible::before { opacity: 1; }
 a.fila:hover::after, a.fila:focus-visible::after { transform: scaleY(1); }
-.fila .num { font-size: 64px; line-height: 1; font-weight: 300; color: var(--medio); letter-spacing: -0.04em; transition: color .3s, transform .35s cubic-bezier(.2,.7,.2,1); transform-origin: 0 50%; }
+.fila .num { font-size: 64px; line-height: 1; font-weight: 300; color: var(--num); letter-spacing: -0.04em; transition: color .3s, transform .35s cubic-bezier(.2,.7,.2,1); transform-origin: 0 50%; }
 a.fila:hover .num { color: var(--cian); transform: scale(1.12); }
 .fila h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 0; }
 .fila p { margin: 0; color: var(--suave); }
