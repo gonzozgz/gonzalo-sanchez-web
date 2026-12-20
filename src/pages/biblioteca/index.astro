@@ -5,7 +5,7 @@ import { BIBLIOTECA, SECCIONES, u } from '../../lib/site';
 const recetas = await getCollection('recetas');
 const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre, recetas: recetas.filter((r) => r.data.seccion === id) }));
 ---
-<Base titulo={BIBLIOTECA}>
+<Base titulo={BIBLIOTECA} descripcion="Recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario: texto para pegar, fuentes y límites. En castellano y sin datos de pacientes.">
   <section class="ancho">
     <div class="portada">
       <h1>{BIBLIOTECA}</h1>

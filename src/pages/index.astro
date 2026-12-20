@@ -5,12 +5,12 @@ import { getCollection } from 'astro:content';
 import { BIBLIOTECA, u } from '../lib/site';
 const recetas = (await getCollection('recetas')).slice(0, 3);
 ---
-<Base titulo="IA en salud, con fuentes">
+<Base titulo="IA en salud, con fuentes" descripcion="Recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario, con fuentes, con sus límites y sin datos de pacientes. Por Gonzalo Sánchez, médico preventivista." imagen="gonzalo-recorte.webp">
   <section class="ancho heroe">
     <div>
       <h1>Hola, soy <b>Gonzalo</b></h1>
       <p class="entrada">Médico preventivista. Aquí comparto recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario: <b>con sus fuentes</b>, con sus límites y <b>sin datos de pacientes</b>.</p>
-      <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="boton sec" href={u('sobre-mi/')}>Quién soy</a></p>
+      <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="enlace" href={u('sobre-mi/')}>Quién soy →</a></p>
     </div>
     <div class="figura"><img src={u('gonzalo-recorte.webp')} alt="Gonzalo Sánchez con bata" width="700" height="828" /></div>
   </section>
@@ -28,7 +28,23 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
     <div class="filas">
       <a class="fila" href={u('biblioteca/')}><span class="num">01</span><h3>{BIBLIOTECA}</h3><p>Textos listos para copiar y pegar en tu IA, con un ejemplo, sus límites y sus fuentes. Gratis.</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
       <a class="fila" href={u('formacion/')}><span class="num">02</span><h3>Formación</h3><p>Ponencias y talleres para equipos sanitarios que quieren usar la IA con método.</p><span class="ir">Ver <span aria-hidden="true">→</span></span></a>
-      <a class="fila" href={u('cursos/')}><span class="num">03</span><h3>Cursos</h3><p>Lecciones cortas, en preparación. Deja tu correo y te aviso cuando abra el primero.</p><span class="ir">Apuntarme <span aria-hidden="true">→</span></span></a>
+      <a class="fila" href={u('cursos/')}><span class="num">03</span><h3>Cursos</h3><p>Lecciones cortas, en preparación. Aparte de las recetas: un solo aviso, cuando abra el primero.</p><span class="ir">Ver <span aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+
+  <section class="ancho">
+    <h2>Una receta, <b>por dentro</b></h2>
+    <div class="vista">
+      <div class="hoja mono" aria-label="Ejemplo de receta rellenada: contexto, tarea, resultado y comprobación">
+        <span><b>Contexto</b></span><span>Soy médica de familia y preparo una charla de 20 minutos para mayores de 65 años.</span>
+        <span><b>Tarea</b></span><span>Resume qué vacunas del adulto recomienda el calendario vigente.</span>
+        <span><b>Resultado</b></span><span>Una diapositiva por vacuna, con lenguaje llano.</span>
+        <span><b>Comprobación</b></span><span>Cada dato con su enlace y la frase literal de donde sale.</span>
+      </div>
+      <div>
+        <p>Cada receta tiene estas cuatro partes: <b>contexto, tarea, resultado y cómo lo vas a comprobar</b>. Tú cambias lo que va entre corchetes por tu caso y la pegas en la IA que uses.</p>
+        <p><a class="enlace" href={u('biblioteca/el-encargo-en-4-partes/')}>Abrir esta receta →</a></p>
+      </div>
     </div>
   </section>
 
@@ -74,7 +90,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   </section>
 
   <section class="ancho">
-    <Aviso claro titulo="Recetas nuevas, en tu correo" texto="Te aviso cuando publique una receta nueva o abra un curso. Sin publicidad." />
+    <Aviso claro tema="recetas" />
   </section>
 
   <section class="ancho">
@@ -83,7 +99,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
         <h2>¿Una charla o un taller para tu equipo?</h2>
         <p>Para hospitales, colegios profesionales y sociedades científicas. Con ejemplos de vuestro día a día y sin datos de pacientes.</p>
       </div>
-      <a class="boton" href={u('formacion/')}>Ver formación</a>
+      <a class="boton sec" href={u('formacion/')}>Ver formación</a>
     </div>
   </section>
 </Base>
@@ -97,7 +113,12 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .figura img { position: relative; width: 92%; height: auto; display: block; }
 .banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
 .banda p { color: #d9f6f7; margin: 0; }
-.banda .boton { background: var(--claro); color: var(--cian); }
+.banda .boton { background: var(--claro); color: var(--cian); border-color: var(--claro); }
+.vista { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.vista .hoja { margin-top: 0; max-width: none; gap: 4px; }
+.vista .hoja b { color: var(--ink); }
+@media (max-width: 760px) { .vista { grid-template-columns: minmax(0, 1fr); } }
+.enlace { font-weight: 700; margin-left: 0; align-self: center; }
 /* Cinta que se mueve sola */
 .cinta { display: flex; overflow: hidden; border-bottom: 1px solid var(--linea); background: var(--bg); padding: 18px 0; }
 .cinta ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
