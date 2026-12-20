@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+const CORREO = 'gonzalosanchez.preventiva@gmail.com';
+---
+<Base titulo="Aviso legal" descripcion="Quién es el titular de esta web, para qué sirve y qué límites tiene su contenido.">
+  <section class="ancho texto">
+    <h1>Aviso <b>legal</b></h1>
+    <p>Última actualización: 20 de diciembre de 2026.</p>
+    <h2>Titular</h2>
+    <p>Gonzalo Sánchez García. Contacto: <a href={`mailto:${CORREO}`}>{CORREO}</a></p>
+    <h2>Para qué sirve esta web</h2>
+    <p>Para divulgar y enseñar a usar la inteligencia artificial en salud, con fuentes y sin datos de pacientes. De momento no vende nada. Cuando haya cursos de pago, tendrán sus propias condiciones de venta antes de que puedas comprar.</p>
+    <h2>A título personal</h2>
+    <p>Lo que se publica aquí lo digo yo, a título personal. No representa la posición de ningún centro sanitario, universidad ni institución con la que colabore o trabaje.</p>
+    <h2>Contenido informativo</h2>
+    <p>Los textos, recetas y vídeos son material divulgativo y de formación. No sustituyen el consejo de un profesional sanitario ni el juicio clínico. Las herramientas de IA se equivocan: comprueba siempre lo que responden con las fuentes originales y no metas nunca datos identificables de pacientes.</p>
+    <p>Cito las fuentes de cada afirmación. Si encuentras un error, escríbeme y lo corrijo.</p>
+    <h2>Propiedad intelectual</h2>
+    <p>Los textos tienen licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>: puedes copiarlos y adaptarlos citándome, sin uso comercial y con la misma licencia. El código tiene licencia MIT. Las marcas de las herramientas que se nombran pertenecen a sus dueños.</p>
+    <h2>Fotos y tipografía</h2>
+    <p>Las fotos de la web son mías. La letra es la que trae tu dispositivo (Helvetica Neue, Helvetica o Arial): no se descarga ninguna fuente de terceros.</p>
+    <h2>Enlaces externos</h2>
+    <p>Enlazo a redes y fuentes que no controlo. No me hago responsable de su contenido.</p>
+    <h2>Datos personales</h2>
+    <p>Mira la <a href={u('privacidad/')}>política de privacidad</a>.</p>
+  </section>
+</Base>
+<style>
+.texto { max-width: 760px; overflow-wrap: anywhere; }
+.texto h2 { font-size: 22px; margin-top: 1.4em; }
+</style>

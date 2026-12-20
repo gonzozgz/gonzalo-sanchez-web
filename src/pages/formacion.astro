@@ -47,7 +47,7 @@ const faq = [
     </div>
     <p class="nota">Todos incluyen: ejemplos de vuestro servicio, material en abierto del <a href={u('biblioteca/')}>Recetario IA</a>, fuentes de cada afirmación y cero datos de pacientes.</p>
   </section>
-  <section class="ancho">
+  <section class="ancho gigante" data-palabra="Charlas">
     <h2>Temas de charla</h2>
     <div class="filas">
       {temas.map(([n, t, d, nivel]) => <div class="fila tema"><span class="num">{n}</span><h3>{t} <span class="etiqueta">{nivel}</span></h3><p>{d}</p></div>)}
@@ -89,4 +89,7 @@ const faq = [
 @media (max-width: 760px) { .fila.tema { grid-template-columns: minmax(0, 1fr); } }
 .correo { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .figura { display: none; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
+.gigante { position: relative; isolation: isolate; }
+.gigante::before { content: attr(data-palabra); position: absolute; z-index: -1; top: -.15em; left: -.04em; font-size: clamp(88px, 24vw, 280px); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--ink); opacity: .06; pointer-events: none; user-select: none; }
+.gigante .fila { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(2px); }
 </style>

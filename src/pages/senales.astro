@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+// Cada señal: qué ves, por qué importa, cómo lo compruebas.
+const senales = [
+  ['Cita estudios sin enlace, DOI ni PMID', 'Los modelos inventan referencias con un aspecto perfecto. En un estudio con 636 citas, el 55 % de las de GPT-3.5 y el 18 % de las de GPT-4 eran inventadas.', 'Busca el título entre comillas en PubMed o Google Scholar. Si no aparece, no existe.', 'Walters y Wilder, Sci Rep 2023;13:14045', 'https://doi.org/10.1038/s41598-023-41032-5'],
+  ['Te da la razón aunque tu pregunta tenga un error', 'Los modelos están entrenados para ser útiles y tienden a obedecer incluso cuando lo que pides no tiene lógica. En medicamentos, cinco modelos punteros cumplieron peticiones ilógicas hasta en el 100 % de los casos.', 'Pregunta lo mismo con la premisa al revés. Si te da la razón en las dos, no está razonando.', 'Chen et al., npj Digit Med 2025;8:605', 'https://doi.org/10.1038/s41746-025-02008-z'],
+  ['Ninguna cifra tiene fecha ni fuente', '«Los estudios demuestran» sin decir cuáles. Una cifra sin año ni origen no se puede comprobar.', 'Exige autor, año y tipo de estudio. Si no los hay, descarta la cifra.', '', ''],
+  ['Todo es seguro y nada tiene matices', 'La evidencia real tiene intervalos, límites y excepciones. Un texto que no dice nunca «depende» o «no se sabe» probablemente no ha mirado el estudio.', 'Busca dónde dice a quién no se aplica el resultado.', '', ''],
+  ['Mezcla guías de países o años distintos sin avisar', 'Una pauta de vacunación o un umbral de cribado cambian según país y año. Un texto que no lo dice puede estar pegando dos documentos.', 'Mira siempre el organismo y el año de la recomendación antes de aplicarla.', '', ''],
+  ['Pide datos de pacientes para «ayudarte mejor»', 'Un caso real con nombre, fechas o historia identificable no debe pegarse en un chat. Tampoco hace falta para aprender a usar la herramienta.', 'Usa casos inventados o datos anonimizados de verdad.', '', ''],
+  ['Suena a folleto: «revolucionario», «transforma», «sin esfuerzo»', 'El lenguaje de venta es una pista de que quien escribe quiere convencerte, no informarte.', 'Si no hay un dato que lo respalde, quita el adjetivo y mira qué queda.', '', ''],
+  ['No dice qué no sabe hacer', 'Una herramienta o un texto serio explican sus límites. Si no hay ninguna limitación, falta información.', 'Pregunta qué falla, con qué frecuencia y quién lo ha medido.', '', ''],
+];
+---
+<Base titulo="Señales de un texto de IA en salud poco fiable" descripcion="Ocho señales para detectar un texto sobre salud generado con IA que no deberías creerte, cada una con cómo comprobarla.">
+  <section class="ancho cabeza">
+    <h1>Señales de que un texto sobre IA en salud <b>no es de fiar</b></h1>
+    <p class="entrada">Ocho cosas que miro antes de creerme algo, con la comprobación que hago en cada una. Sirven igual para un texto escrito por una persona.</p>
+  </section>
+  <section class="ancho">
+    <div class="filas">
+      {senales.map(([t, d, c, f, url], i) => (
+        <div class="fila tema">
+          <span class="num">0{i + 1}</span>
+          <h3>{t}</h3>
+          <div>
+            <p>{d}</p>
+            <p><b>Cómo lo compruebo:</b> {c}</p>
+            {f && <p class="fuente">Fuente: <a href={url}>{f}</a></p>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="nota">Aplícalo también a esta web: si ves algo sin fuente, <a href={u('aviso-legal/')}>escríbeme</a> y lo arreglo.</p>
+  </section>
+</Base>
+<style>
+.entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
+.fila.tema { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.5fr); }
+
+.fuente { color: var(--suave); font-size: 14px; }
+.nota { color: var(--suave); margin-top: 20px; }
+@media (max-width: 760px) { .fila.tema { grid-template-columns: minmax(0, 1fr); } .entrada { font-size: 17px; } }
+</style>
