@@ -45,16 +45,6 @@ const servicios = [
     </ol>
   </section>
 
-  <section class="ancho dedico">
-    <div class="dedico-fijo">
-      <h2>A qué me dedico</h2>
-      <p>Qué hago con la IA cada día y qué reglas sigo para fiarme del resultado.</p>
-    </div>
-    <ol class="hitos">
-      {hitos.map(([k, t, d]) => <li class="hito"><span class="clave">{k}</span><div><h3>{t}</h3><p set:html={d} /></div></li>)}
-    </ol>
-  </section>
-
   <section class="ancho servicios">
     <h2>Qué puedo hacer <b>por ti</b></h2>
     <div class="filas">
@@ -67,6 +57,16 @@ const servicios = [
         </a>
       ))}
     </div>
+  </section>
+
+  <section class="ancho dedico">
+    <div class="dedico-fijo">
+      <h2>A qué me dedico</h2>
+      <p>Qué hago con la IA cada día y qué reglas sigo para fiarme del resultado.</p>
+    </div>
+    <ol class="hitos">
+      {hitos.map(([k, t, d]) => <li class="hito"><span class="clave">{k}</span><div><h3>{t}</h3><p set:html={d} /></div></li>)}
+    </ol>
   </section>
 
   <section class="ancho">
