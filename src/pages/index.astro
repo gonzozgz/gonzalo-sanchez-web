@@ -129,7 +129,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 /* Cómo se usa una receta: en móvil va en lista; en ordenador se queda fija y cambia por pasos */
 .pasos ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .pasos li { padding: 22px 0; border-bottom: 1px solid var(--linea); }
-.pasos .n { font-size: 15px; font-weight: 700; color: var(--medio); letter-spacing: .04em; }
+.pasos .n { font-size: 15px; font-weight: 700; color: var(--num); letter-spacing: .04em; }
 .pasos h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 2px 0 6px; }
 .pasos p { margin: 0; color: var(--suave); max-width: 30em; }
 .hoja { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 16px; background: var(--bg); border: 1.5px solid var(--cian); border-radius: 14px; padding: 22px; box-shadow: 8px 8px 0 var(--claro); max-width: 460px; }
