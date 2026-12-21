@@ -9,7 +9,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   <section class="ancho heroe">
     <div>
       <h1>Hola, soy <b>Gonzalo</b></h1>
-      <p class="entrada">Médico preventivista. Aquí comparto recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario: <b>con sus fuentes</b>, con sus límites y <b>sin datos de pacientes</b>.</p>
+      <p class="entrada">Uso la IA a diario en mi trabajo y aquí te dejo lo que me funciona: recetas gratuitas para ChatGPT, Gemini o Claude, <b>con sus fuentes</b>, con sus límites y <b>sin datos de pacientes</b>.</p>
       <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="enlace" href={u('sobre-mi/')}>Quién soy →</a></p>
     </div>
     <div class="figura"><img src={u('gonzalo-recorte.webp')} alt="Gonzalo Sánchez con bata" width="700" height="828" /></div>
@@ -79,13 +79,9 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 
   <section class="ancho">
     <h2>Por dónde empezar</h2>
-    <div class="rejilla3">
-      {recetas.map((r) => (
-        <a class="tarjeta" href={u(`biblioteca/${r.id}/`)}>
-          <span class="etiqueta">{r.data.nivel}</span>
-          <h3>{r.data.titulo}</h3>
-          <p>{r.data.resumen}</p>
-        </a>
+    <div class="filas">
+      {recetas.map((r, i) => (
+        <a class="fila" href={u(`biblioteca/${r.id}/`)}><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{r.data.titulo}</h3><p>{r.data.resumen}</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
       ))}
     </div>
   </section>
@@ -112,9 +108,9 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .figura { position: relative; justify-self: end; width: 100%; max-width: 400px; aspect-ratio: 1 / 1.12; display: flex; align-items: flex-end; justify-content: center; }
 .figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
 .figura img { position: relative; width: 92%; height: auto; display: block; }
-.banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
-.banda p { color: #d9f6f7; margin: 0; }
-.banda .boton { background: var(--claro); color: var(--cian); border-color: var(--claro); }
+.banda { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--linea); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.banda p { color: var(--suave); margin: 0; max-width: 34em; }
+.banda h2 { margin-top: 0; }
 .vista { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .vista .hoja { margin-top: 0; max-width: none; gap: 4px; }
 .vista .hoja b { color: var(--ink); }
