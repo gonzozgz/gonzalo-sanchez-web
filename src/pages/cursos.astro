@@ -2,23 +2,30 @@
 import Base from '../layouts/Base.astro';
 import Aviso from '../components/Aviso.astro';
 const cursos = [
-  ['Pedir bien a la IA', 'Cómo hacer un encargo que la IA entienda y tú puedas comprobar.'],
-  ['Evidencia con IA sin perder la tarde', 'Buscar, leer y resumir artículos con herramientas de IA, y saber cuándo no fiarse.'],
-  ['IA para preparar clases y sesiones', 'De la idea al material, con fuentes revisadas.'],
+  ['Pedir bien a la IA', 'Cómo hacer un encargo que la IA entienda y tú puedas comprobar.', 'Resolverás: pedir un resumen de un documento sin que se invente nada.'],
+  ['Evidencia con IA sin perder la tarde', 'Buscar, leer y resumir artículos con herramientas de IA, y saber cuándo no fiarse.', 'Resolverás: pasar de una duda clínica o de salud pública a artículos que puedes citar.'],
+  ['IA para preparar clases y sesiones', 'De la idea al material, con fuentes revisadas.', 'Resolverás: montar una sesión de 20 minutos con cada dato enlazado a su fuente.'],
+];
+const faq = [
+  ['¿Cuándo abre el primer curso?', 'Todavía no hay fecha. Te escribo una sola vez, cuando abra.'],
+  ['¿Cuánto costará?', 'Aún no lo he decidido. Las recetas del recetario seguirán siendo gratis.'],
+  ['¿Qué tengo que saber antes de empezar?', 'Nada de programación. Con haber abierto un chat de IA alguna vez te vale, y si no, se empieza ahí.'],
+  ['¿Se usan datos de pacientes?', 'Nunca. Todos los ejemplos son casos inventados.'],
+  ['¿En qué se diferencia del recetario?', 'El recetario es gratis y lo usas por tu cuenta. El curso te lo explica en vídeo, paso a paso, y termina con un ejercicio.'],
 ];
 const si = [
   'Usas ChatGPT, Gemini o Claude en tu trabajo, o quieres empezar, y necesitas saber cuándo fiarte de lo que responden.',
   'Quieres un método para pedir, comprobar y citar. Los trucos sueltos no te sirven.',
   'Preparas clases, sesiones o búsquedas de evidencia y te falta tiempo.',
-  'Prefieres lecciones breves con un ejercicio al final a un curso largo que nunca terminas.',
-  'Empiezas de cero: no hace falta saber programar ni cómo funciona un modelo por dentro.',
+  'Te has topado con una cita que no existe o una cifra sin fuente y quieres cazarlas antes de usarlas.',
+  'En tu servicio te preguntan si la IA vale para algo y quieres responder con criterio.',
 ];
 const no = [
-  'Quieres que la IA decida por ti o trabaje sin que nadie la revise.',
-  'Quieres programar o entrenar tus propios modelos.',
+  'Te vale con que la respuesta suene bien. Aquí se abre cada enlace antes de usarla.',
+  'Quieres que la IA te diga qué hacer con un paciente concreto. Esto no va de decidir casos.',
   'Piensas pegar datos de pacientes en un chat. Aquí no se hace nunca.',
   'Buscas un truco que valga para todo. Cada receta resuelve una tarea y trae sus límites.',
-  'Ya manejas agentes y flujos avanzados y quieres ir más lejos. Esto es la base.',
+  'No piensas hacer los ejercicios. Sin practicar, se olvida pronto.',
 ];
 ---
 <Base titulo="Cursos" descripcion="Cursos cortos de IA para sanitarios, en preparación: lecciones con vídeo, la receta del recetario y un ejercicio.">
@@ -28,8 +35,9 @@ const no = [
     <div class="hueco"><Aviso tema="cursos" /></div>
   </section>
   <section class="ancho">
-    <div class="rejilla3">
-      {cursos.map(([t, d]) => <div class="tarjeta"><span class="etiqueta">En preparación</span><h3>{t}</h3><p>{d}</p></div>)}
+    <h2>Qué vas a aprender</h2>
+    <div class="filas">
+      {cursos.map(([t, d, r], i) => <div class="fila curso"><span class="num">0{i + 1}</span><h3>{t} <span class="etiqueta">En preparación</span></h3><p>{d}<br /><b>{r}</b></p></div>)}
     </div>
   </section>
   <section class="ancho">
@@ -40,6 +48,10 @@ const no = [
       <div><h3>No es para ti si…</h3><div class="filas">{no.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
     </div>
   </section>
+  <section class="ancho faq">
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
 </Base>
 <style>
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
@@ -47,4 +59,8 @@ const no = [
 .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 @media (min-width: 761px) { .dos .fila { grid-template-columns: 64px minmax(0, 1fr); padding: 22px 8px; } .dos .num { font-size: 40px; } }
 @media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.fila.curso { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); }
+.curso .etiqueta { letter-spacing: 0; vertical-align: middle; margin-left: 6px; font-size: 12px; }
+.curso p b { color: var(--ink); display: inline-block; margin-top: 6px; }
+@media (max-width: 760px) { .fila.curso { grid-template-columns: minmax(0, 1fr); } }
 </style>
