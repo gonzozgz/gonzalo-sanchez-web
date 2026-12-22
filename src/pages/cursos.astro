@@ -6,6 +6,16 @@ const cursos = [
   ['Evidencia con IA sin perder la tarde', 'Buscar, leer y resumir artículos con herramientas de IA, y saber cuándo no fiarse.'],
   ['IA para preparar clases y sesiones', 'De la idea al material, con fuentes revisadas.'],
 ];
+const si = [
+  'Usas o quieres usar ChatGPT, Gemini o Claude en tu trabajo sanitario y quieres saber cuándo fiarte de lo que responden.',
+  'Prefieres un método para pedir, comprobar y citar a una lista de trucos.',
+  'Preparas clases, sesiones o búsquedas de evidencia y te falta tiempo.',
+];
+const no = [
+  'Buscas que la IA decida por ti o trabaje sin que nadie revise lo que hace.',
+  'Quieres programar o entrenar tus propios modelos.',
+  'Esperas pegar datos de pacientes en un chat. Aquí no se hace nunca.',
+];
 ---
 <Base titulo="Cursos" descripcion="Cursos cortos de IA para sanitarios, en preparación: lecciones con vídeo, la receta del recetario y un ejercicio.">
   <section class="ancho">
@@ -18,8 +28,19 @@ const cursos = [
       {cursos.map(([t, d]) => <div class="tarjeta"><span class="etiqueta">En preparación</span><h3>{t}</h3><p>{d}</p></div>)}
     </div>
   </section>
+  <section class="ancho">
+    <h2>¿Es para ti?</h2>
+    <div class="dos">
+      <div><h3>Sí, si…</h3><div class="filas">{si.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
+      <div><h3>No, si…</h3><div class="filas">{no.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
+    </div>
+  </section>
 </Base>
 <style>
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
 .hueco { margin-top: 28px; }
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.dos .fila { grid-template-columns: 64px minmax(0, 1fr); padding: 22px 8px; }
+.dos .num { font-size: 40px; }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); gap: 28px; } .dos .fila { grid-template-columns: 52px minmax(0, 1fr); gap: 8px 14px; } .dos .num { font-size: 32px; } }
 </style>
