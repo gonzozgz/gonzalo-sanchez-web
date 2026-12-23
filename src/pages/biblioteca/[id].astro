@@ -34,17 +34,17 @@ const d = r.data;
     {skill && (
       <section>
         <h2>La skill</h2>
-        <p>Una skill es un archivo <code>SKILL.md</code> que la IA lee sola cuando hace falta, sin que tengas que pegar nada. Sigue el formato abierto <a href="https://agentskills.io">Agent Skills</a>, que admiten Claude y otras herramientas de agentes. Copia el archivo, guárdalo como <code>SKILL.md</code> en una carpeta con el nombre de la skill y ya la tienes.</p>
-        <button class="boton copiar" data-copia="skill" type="button">Copiar SKILL.md</button>
+        <p>Copia el texto, pégalo en un chat nuevo con tu IA y cuéntale tu caso. Si tu IA tiene un apartado de skills, guárdala ahí y no tendrás que volver a pegarla.</p>
+        <button class="boton copiar" data-copia="skill" type="button">Copiar la skill</button>
         <pre id="skill" class="larga">{skill}</pre>
       </section>
     )}
 
     {prompt && (skill ? (
       <section>
-        <h2>Si tu IA no admite skills</h2>
+        <h2>Versión corta</h2>
         <details>
-          <summary>Versión corta para pegar en un chat</summary>
+          <summary>Lo mismo en pocas líneas</summary>
           <p>Copia el texto, cambia lo que va entre corchetes y pégalo en un chat nuevo.</p>
           <pre id="prompt">{prompt}</pre>
           <button class="boton sec copiar" data-copia="prompt" type="button">Copiar el texto</button>
