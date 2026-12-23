@@ -10,7 +10,7 @@ const faq = [
   ['¿Cuándo abre el primer curso?', 'Todavía no hay fecha. Te escribo una sola vez, cuando abra.'],
   ['¿Cuánto costará?', 'Aún no lo he decidido. Las recetas del recetario seguirán siendo gratis.'],
   ['¿Qué tengo que saber antes de empezar?', 'Nada de programación. Con haber abierto un chat de IA alguna vez te vale, y si no, se empieza ahí.'],
-  ['¿Se usan datos de pacientes?', 'Nunca. Todos los ejemplos son casos inventados.'],
+  ['¿Se usan datos de pacientes?', 'No, todos los ejemplos son casos inventados.'],
   ['¿En qué se diferencia del recetario?', 'El recetario es gratis y lo usas por tu cuenta. El curso te lo explica en vídeo, paso a paso, y termina con un ejercicio.'],
 ];
 const si = [
@@ -37,15 +37,15 @@ const no = [
   <section class="ancho">
     <h2>Qué vas a aprender</h2>
     <div class="filas">
-      {cursos.map(([t, d, r], i) => <div class="fila curso"><span class="num">0{i + 1}</span><h3>{t} <span class="etiqueta">En preparación</span></h3><p>{d}<br /><b>{r}</b></p></div>)}
+      {cursos.map(([t, d, r]) => <div class="fila curso"><h3>{t}</h3><p>{d}<br /><b>{r}</b></p></div>)}
     </div>
   </section>
   <section class="ancho">
     <h2>¿Es para ti?</h2>
     <p class="entrada">Mejor que lo sepas antes de apuntarte.</p>
     <div class="dos">
-      <div><h3>Es para ti si…</h3><div class="filas">{si.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
-      <div><h3>No es para ti si…</h3><div class="filas">{no.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
+      <div><h3>Es para ti si…</h3><div class="filas">{si.map((t) => <div class="fila tema"><p>{t}</p></div>)}</div></div>
+      <div><h3>No es para ti si…</h3><div class="filas">{no.map((t) => <div class="fila tema"><p>{t}</p></div>)}</div></div>
     </div>
   </section>
   <section class="ancho faq">
@@ -57,10 +57,9 @@ const no = [
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
 .hueco { margin-top: 28px; }
 .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
-@media (min-width: 761px) { .dos .fila { grid-template-columns: 64px minmax(0, 1fr); padding: 22px 8px; } .dos .num { font-size: 40px; } }
+.dos .fila { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
 @media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-.fila.curso { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); }
-.curso .etiqueta { letter-spacing: 0; vertical-align: middle; margin-left: 6px; font-size: 12px; }
+.fila.curso { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 .curso p b { color: var(--ink); display: inline-block; margin-top: 6px; }
 @media (max-width: 760px) { .fila.curso { grid-template-columns: minmax(0, 1fr); } }
 </style>

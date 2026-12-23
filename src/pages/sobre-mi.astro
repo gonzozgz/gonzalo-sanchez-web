@@ -4,23 +4,23 @@ import { REDES, u } from '../lib/site';
 const CORREO = 'gonzalosanchez.preventiva@gmail.com';
 const F = u('formacion/'), R = u('biblioteca/');
 const hitos = [
-  ['Trabajo diario', 'Uso la IA a diario y abro siempre la fuente',
+  ['Uso la IA a diario y abro siempre la fuente',
     'Busco evidencia, leo artículos, preparo clases y redacto con ella. Me ahorra horas cada semana, pero ningún dato sale de mi mesa sin que yo haya abierto el artículo original. El motivo está medido: en un estudio, GPT-4 inventó el 18 % de las referencias bibliográficas que generó (<a href="https://doi.org/10.1038/s41598-023-41032-5">Walters y Wilder, 2023</a>). Los modelos de hoy fallan menos, y por ello es más fácil bajar la guardia.'],
-  ['Agentes y skills', 'Monto mis propios agentes, con un revisor que no ha visto el borrador',
+  ['Monto mis propios agentes, con un revisor que no ha visto el borrador',
     `Un agente es una IA con herramientas y un encargo de varios pasos; las skills son las instrucciones que le dejo escritas para cada tarea. Los míos buscan las fuentes, preparan un borrador y lo pasan a un segundo revisor que solo recibe el texto y las fuentes, porque un modelo tiende a puntuar mejor lo que ha escrito él mismo (<a href="https://arxiv.org/abs/2404.13076">Panickssery et al., 2024</a>). Lo que funciona acaba en el <a href="${R}">Recetario IA</a> para que lo uses tú.`],
-  ['Investigación', 'En la tesis, la IA programa y yo decido',
+  ['En la tesis, la IA programa y yo decido',
     'Me apoyo en ella para escribir y revisar el código de R de los análisis estadísticos. El diseño del estudio, la elección del modelo y la interpretación son míos, y cada cifra del manuscrito se coteja con la salida del análisis antes de entregarlo.'],
-  ['Divulgación', 'Lo cuento en redes, con la fuente delante',
+  ['Lo cuento en redes, con la fuente delante',
     'Publico vídeos y carruseles sobre IA en salud, vacunas y prevención en Instagram, LinkedIn, YouTube y TikTok. Cada guion pasa una verificación de datos antes de grabarse y cada cifra lleva su fuente. Si un dato no se puede comprobar, no se publica.'],
-  ['Docencia', 'Doy clase en la universidad',
+  ['Doy clase en la universidad',
     'Desde 2024 soy profesor de Medicina Preventiva y Salud Pública en el grado de Medicina. Dar clase me obliga a explicar cada idea hasta que se entiende a la primera, y con ese mismo criterio escribo las recetas.'],
-  ['Ponencias', 'Hablo en sesiones y congresos',
+  ['Hablo en sesiones y congresos',
     `Sesiones para sanitarios sobre cómo usar la IA en el trabajo sin perder rigor: qué pedirle, qué no pegar nunca en un chat y cómo comprobar lo que responde. Los temas que ofrezco están en <a href="${F}">Formación</a>.`],
 ];
 const servicios = [
-  { n: '01', t: 'Ponencias', d: 'Una charla para tu congreso, jornada o sesión clínica. Sobre IA en salud, vacunas o prevención, con datos y con ejemplos de consulta.', asunto: 'Ponencia' },
-  { n: '02', t: 'Talleres de IA', d: 'Tu equipo sale usando la IA con método: ejemplos de vuestro día a día, ningún dato de pacientes y una forma de comprobar cada respuesta.', asunto: 'Taller de IA' },
-  { n: '03', t: 'Colaboraciones', d: 'Divulgación con sociedades científicas, medios y empresas del sector. Solo si puedo enseñar la evidencia que hay detrás.', asunto: 'Colaboración' },
+  { t: 'Ponencias', d: 'Una charla para tu congreso, jornada o sesión clínica. Sobre IA en salud, vacunas o prevención, con datos y con ejemplos de consulta.', asunto: 'Ponencia' },
+  { t: 'Talleres de IA', d: 'Tu equipo sale usando la IA con método: ejemplos de vuestro día a día, ningún dato de pacientes y una forma de comprobar cada respuesta.', asunto: 'Taller de IA' },
+  { t: 'Colaboraciones', d: 'Divulgación con sociedades científicas, medios y empresas del sector. Solo si puedo enseñar la evidencia que hay detrás.', asunto: 'Colaboración' },
 ];
 ---
 <Base titulo="Sobre mí" descripcion="Gonzalo Sánchez, médico especialista en Medicina Preventiva y Salud Pública. Enseña a sanitarios a usar la IA con fuentes y sin datos de pacientes.">
@@ -50,10 +50,9 @@ const servicios = [
     <div class="filas">
       {servicios.map((s) => (
         <a class="fila" href={`mailto:${CORREO}?subject=${encodeURIComponent(s.asunto)}`}>
-          <span class="num">{s.n}</span>
           <h3>{s.t}</h3>
           <p>{s.d}</p>
-          <span class="ir">Escríbeme <span aria-hidden="true">→</span></span>
+          <span class="ir">Escríbeme</span>
         </a>
       ))}
     </div>
@@ -65,7 +64,7 @@ const servicios = [
       <p>Qué hago con la IA cada día y qué reglas sigo para fiarme del resultado.</p>
     </div>
     <ol class="hitos">
-      {hitos.map(([k, t, d]) => <li class="hito"><span class="clave">{k}</span><div><h3>{t}</h3><p set:html={d} /></div></li>)}
+      {hitos.map(([t, d]) => <li class="hito"><h3>{t}</h3><p set:html={d} /></li>)}
     </ol>
   </section>
 
@@ -81,7 +80,7 @@ const servicios = [
 .entrada { font-size: 22px; font-weight: 700; }
 .cabeza p { max-width: 34em; }
 .figura { position: relative; justify-self: end; width: 100%; max-width: 380px; aspect-ratio: 1 / 1.12; display: flex; align-items: flex-end; justify-content: center; }
-.figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
+.figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: var(--azul); }
 .figura img { position: relative; width: 92%; height: auto; display: block; }
 
 /* A qué me dedico: título fijo a la izquierda y texto largo a la derecha, sin puntos ni línea (eso es la trayectoria) */
@@ -89,12 +88,11 @@ const servicios = [
 .dedico-fijo { position: sticky; top: 32px; }
 .dedico-fijo p { margin: 0; color: var(--suave); }
 .hitos { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.hito { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px; padding: 30px 0; border-bottom: 1px solid var(--linea); }
-.clave { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--suave); padding-top: 8px; }
+.hito { padding: 30px 0; border-bottom: 1px solid var(--linea); }
 .hito h3 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.08; margin-bottom: 12px; }
 .hito p { margin: 0; max-width: 36em; }
 @media (max-width: 900px) { .dedico { grid-template-columns: minmax(0, 1fr); } .dedico-fijo { position: static; } }
-@media (max-width: 600px) { .hito { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } .clave { padding: 0; } .hito h3 { margin-bottom: 8px; } }
+@media (max-width: 600px) { .hito { padding: 22px 0; } .hito h3 { margin-bottom: 8px; } }
 
 .etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
 .etapas::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink); transform-origin: 0 50%; }
@@ -113,14 +111,10 @@ const servicios = [
 }
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
   .etapas::before { animation: traza linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
-  .etapas li { animation: sube-etapa linear both; animation-timeline: view(); }
-  .etapas li:nth-child(1) { animation-range: entry 10% cover 25%; } .etapas li:nth-child(2) { animation-range: entry 25% cover 32%; }
-  .etapas li:nth-child(3) { animation-range: entry 40% cover 39%; } .etapas li:nth-child(4) { animation-range: entry 55% cover 46%; }
-  @media (max-width: 760px) { .etapas::before { animation-name: traza-v; } .etapas li { animation-range: entry 0% cover 25% !important; } }
+  @media (max-width: 760px) { .etapas::before { animation-name: traza-v; } }
 } }
 @keyframes traza { from { transform: scaleX(0); } }
 @keyframes traza-v { from { transform: scaleY(0); } }
-@keyframes sube-etapa { from { opacity: 0; transform: translateY(24px); } }
 .servicios h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 400; margin-bottom: 28px; }
 .botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .correo { overflow-wrap: anywhere; }

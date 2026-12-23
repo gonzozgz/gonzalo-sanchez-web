@@ -2,29 +2,24 @@
 import Base from '../layouts/Base.astro';
 import { u } from '../lib/site';
 const CORREO = 'gonzalosanchez.preventiva@gmail.com';
-const servicios = [
-  ['Ponencias', 'Para congresos, jornadas y sesiones hospitalarias. Sobre IA en salud, vacunas y prevención.'],
-  ['Talleres para equipos', 'Práctica con ordenador para servicios, hospitales, colegios profesionales y sociedades científicas. El Reglamento europeo de IA pide que quien usa IA en una organización tenga formación suficiente (artículo 4).'],
-  ['Docencia', 'Sesiones para residentes y estudiantes de ciencias de la salud sobre cómo usar la IA con espíritu crítico.'],
-];
 const formatos = [
-  ['Charla', '45–60 minutos', 'Congresos, jornadas y sesiones clínicas.', 'Una idea central con evidencia, demostración en directo y turno de preguntas. Para auditorios de cualquier tamaño.'],
-  ['Taller práctico', '2–3 horas', 'Servicios hospitalarios, sociedades científicas y colegios profesionales.', 'Cada asistente en su ordenador, con casos inventados de vuestro día a día. Hasta unas 25 personas.'],
+  ['Charla', 'De 45 a 60 minutos', 'Congresos, jornadas y sesiones clínicas.', 'Sobre IA en salud, vacunas o prevención: una idea central con evidencia, demostración en directo y turno de preguntas. Para auditorios de cualquier tamaño.'],
+  ['Taller práctico', 'De 2 a 3 horas', 'Servicios hospitalarios, sociedades científicas y colegios profesionales.', 'Cada asistente en su ordenador, con casos inventados de vuestro día a día. Hasta unas 25 personas. El Reglamento europeo de IA pide que quien la usa en una organización tenga formación suficiente (artículo 4).'],
   ['Sesión docente', 'Por sesiones', 'Residentes, grado y posgrado de ciencias de la salud.', 'Ejercicios con rúbrica para aprender a pedir, verificar y citar. Se integra en vuestra asignatura o programa.'],
 ];
 const temas = [
-  ['01', 'Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.', 'Introducción'],
-  ['02', 'Lo que nunca debes pegar en un chat', 'IA y datos de salud: qué es un dato identificable, qué exige el RGPD y cómo trabajar con casos inventados.', 'Introducción'],
-  ['03', 'Cómo se equivoca un modelo de lenguaje', 'Referencias inventadas, complacencia con quien pregunta y exceso de seguridad. Qué dice la evidencia y cómo detectarlo en tu trabajo.', 'Intermedio'],
-  ['04', 'Agentes de IA en un servicio clínico', 'Qué puede hacer un agente solo, qué necesita supervisión y cómo diseñar un flujo con verificación independiente.', 'Avanzado'],
-  ['05', 'IA, Reglamento europeo y producto sanitario', 'Cuándo una herramienta pasa a ser producto sanitario, qué obliga a tu organización el Reglamento de IA y qué preguntar antes de implantarla.', 'Avanzado'],
+  ['Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.', 'Nivel básico'],
+  ['Lo que nunca debes pegar en un chat', 'IA y datos de salud: qué es un dato identificable, qué exige el RGPD y cómo trabajar con casos inventados.', 'Nivel básico'],
+  ['Cómo se equivoca un modelo de lenguaje', 'Referencias inventadas, complacencia con quien pregunta y exceso de seguridad. Qué dice la evidencia y cómo detectarlo en tu trabajo.', 'Nivel intermedio'],
+  ['Agentes de IA en un servicio clínico', 'Qué puede hacer un agente solo, qué necesita supervisión y cómo diseñar un flujo con verificación independiente.', 'Nivel avanzado'],
+  ['IA, Reglamento europeo y producto sanitario', 'Cuándo una herramienta pasa a ser producto sanitario, qué obliga a tu organización el Reglamento de IA y qué preguntar antes de implantarla.', 'Nivel avanzado'],
 ];
 const faq = [
-  ['¿Presencial o en línea?', 'Las dos. Los talleres funcionan mejor en persona, con cada asistente en su ordenador.'],
+  ['¿Presencial o en línea?', 'Como prefiráis, aunque los talleres funcionan mejor en persona, con cada asistente en su ordenador.'],
   ['¿Hace falta saber de IA?', 'No. Se parte de cero y se trabaja con herramientas gratuitas o con las que ya tenga tu centro.'],
   ['¿Se adapta a nuestro servicio?', 'Sí. Antes de la sesión me cuentas qué hacéis y preparo ejemplos de vuestro día a día, siempre con casos inventados.'],
   ['¿Puedo pedir factura a nombre de mi centro?', 'Sí. Me envías los datos fiscales del centro antes de la sesión y lo dejamos acordado por escrito.'],
-  ['¿Se usan datos de pacientes?', 'Nunca. Es la primera regla del taller y la primera que se enseña.'],
+  ['¿Se usan datos de pacientes?', 'No, y es la primera regla del taller y la primera que se enseña.'],
 ];
 ---
 <Base titulo="Formación" descripcion="Ponencias y talleres de IA para hospitales, sociedades científicas y docencia sanitaria. Con ejemplos de tu servicio, fuentes y sin datos de pacientes." imagen="gonzalo-formacion.webp">
@@ -37,21 +32,16 @@ const faq = [
     <div class="figura"><img src={u('gonzalo-formacion.webp')} alt="Gonzalo Sánchez explicando, con bata" width="560" height="1115" /></div>
   </section>
   <section class="ancho">
-    <div class="rejilla3">
-      {servicios.map(([t, d]) => <div class="tarjeta"><h3>{t}</h3><p>{d}</p></div>)}
-    </div>
-  </section>
-  <section class="ancho">
     <h2>Formatos</h2>
     <div class="filas">
-      {formatos.map(([t, dur, para, d], i) => <div class="fila tema"><span class="num">0{i + 1}</span><h3>{t} <span class="etiqueta">{dur}</span></h3><p><b>Para:</b> {para} {d}</p></div>)}
+      {formatos.map(([t, dur, para, d]) => <div class="fila tema"><h3>{t} <span class="etiqueta">{dur}</span></h3><p><b>Para:</b> {para} {d}</p></div>)}
     </div>
     <p class="nota">Todos incluyen: ejemplos de vuestro servicio, material en abierto del <a href={u('biblioteca/')}>Recetario IA</a>, fuentes de cada afirmación y cero datos de pacientes.</p>
   </section>
   <section class="ancho gigante" data-palabra="Charlas">
     <h2>Temas de charla</h2>
     <div class="filas">
-      {temas.map(([n, t, d, nivel]) => <div class="fila tema"><span class="num">{n}</span><h3>{t} <span class="etiqueta">{nivel}</span></h3><p>{d}</p></div>)}
+      {temas.map(([t, d, nivel]) => <div class="fila tema"><h3>{t} <span class="etiqueta">{nivel}</span></h3><p>{d}</p></div>)}
     </div>
     <p class="nota">Si necesitas otro tema de IA en salud, vacunas o prevención, cuéntamelo.</p>
   </section>
@@ -77,16 +67,16 @@ const faq = [
 <style>
 .cabeza { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .figura { position: relative; justify-self: end; width: 100%; max-width: 300px; display: flex; justify-content: center; }
-.figura::before { content: ""; position: absolute; inset: 20% 0 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
+.figura::before { content: ""; position: absolute; inset: 20% 0 0; border-radius: 50% 50% 0 0; background: var(--azul); }
 .figura img { position: relative; width: 88%; height: auto; display: block; max-height: 460px; object-fit: contain; object-position: bottom; }
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
 .hablemos { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; align-items: start; }
 .hablemos .foto { width: 120px; height: 120px; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; }
 .fuente { color: var(--suave); font-size: 14px; }
-.fila.tema { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); }
+.fila.tema { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 .nota { color: var(--suave); margin-top: 20px; }
-.tema .etiqueta { letter-spacing: 0; vertical-align: middle; margin-left: 6px; font-size: 12px; }
+.tema .etiqueta { display: block; margin-top: 6px; }
 @media (max-width: 760px) { .fila.tema { grid-template-columns: minmax(0, 1fr); } }
 .correo { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .cabeza, .hablemos { grid-template-columns: minmax(0, 1fr); } .cabeza { gap: 20px; } .figura { display: none; } .entrada { font-size: 17px; } .hablemos { gap: 16px; } .hablemos .foto { width: 88px; height: 88px; } }
