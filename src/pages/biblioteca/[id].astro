@@ -13,6 +13,7 @@ const archivos = import.meta.glob('/recetas/**/*.{txt,md}', { query: '?raw', imp
 const de = (nombre: string) => Object.entries(archivos).find(([k]) => k.endsWith(`/${r.id}/${nombre}`))?.[1] ?? '';
 const prompt = de('prompt.txt');
 const skill = de('SKILL.md');
+const nombre = skill.match(/^name: (.+)$/m)?.[1];
 const d = r.data;
 ---
 <Base titulo={d.titulo} descripcion={d.resumen}>
@@ -34,8 +35,32 @@ const d = r.data;
     {skill && (
       <section>
         <h2>La skill</h2>
-        <p>Una skill es un archivo <code>SKILL.md</code> que la IA lee sola cuando hace falta, sin que tengas que pegar nada. Sigue el formato abierto <a href="https://agentskills.io">Agent Skills</a>, que admiten Claude y otras herramientas de agentes. Copia el archivo, guárdalo como <code>SKILL.md</code> en una carpeta con el nombre de la skill y ya la tienes.</p>
-        <button class="boton copiar" data-copia="skill" type="button">Copiar SKILL.md</button>
+        <p>Una skill es un archivo <code>SKILL.md</code> que la IA lee sola cuando hace falta, sin que tengas que pegar nada. Sigue el formato abierto <a href="https://agentskills.io">Agent Skills</a>, que admiten Claude, Gemini y otras herramientas. Se instala una vez y mejor desde el ordenador.</p>
+        <p class="descargas">
+          <a class="boton" href={u(`biblioteca/${r.id}/skill.zip`)} download={`${nombre}.zip`}>Descargar para Claude</a>
+          <a class="boton" href={u(`biblioteca/${r.id}/SKILL.md`)} download="SKILL.md">Descargar para Gemini</a>
+          <button class="boton sec copiar" data-copia="skill" type="button">Copiar el texto</button>
+        </p>
+        <details>
+          <summary>Cómo se instala en Claude</summary>
+          <ol>
+            <li>Descarga el ZIP y no lo descomprimas.</li>
+            <li>En los ajustes de Claude, entra en Capacidades (<i>Capabilities</i>) y activa la ejecución de código y creación de archivos.</li>
+            <li>Abre <a href="https://claude.ai/customize/skills">tus skills</a>, pulsa «+», elige crear una skill (<i>Create skill</i>) y luego subirla (<i>Upload a skill</i>).</li>
+            <li>Sube el ZIP y comprueba que queda activada.</li>
+          </ol>
+          <p>Vale también con la cuenta gratuita. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Ayuda oficial de Claude</a>.</p>
+        </details>
+        <details>
+          <summary>Cómo se instala en Gemini</summary>
+          <ol>
+            <li>Descarga el archivo <code>SKILL.md</code>.</li>
+            <li>En <a href="https://gemini.google.com">gemini.google.com</a>, abre Personalizar (<i>Customize</i>) en la barra lateral y entra en Skills.</li>
+            <li>Pulsa crear (<i>Create</i>) y luego subir (<i>Upload</i>).</li>
+            <li>Elige el archivo, revísalo y confirma.</li>
+          </ol>
+          <p>Necesitas ser mayor de 18 años. <a href="https://support.google.com/gemini/answer/17094296">Ayuda oficial de Gemini</a>.</p>
+        </details>
         <pre id="skill" class="larga">{skill}</pre>
       </section>
     )}
@@ -100,6 +125,8 @@ section.ancho { padding-top: 22px; padding-bottom: 22px; }
 .cuerpo :global(h2) { margin-top: 1.2em; }
 .cuerpo :global(li) { margin-bottom: 6px; }
 pre.larga { max-height: 460px; overflow: auto; margin-top: 12px; }
+.descargas { display: flex; flex-wrap: wrap; gap: 10px; }
+details li { margin-bottom: 6px; }
 details summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
 .fuentes li { margin-bottom: 8px; }
 </style>

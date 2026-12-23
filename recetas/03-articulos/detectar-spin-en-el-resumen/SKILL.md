@@ -1,6 +1,6 @@
 ---
 name: resumen-frente-a-resultados
-description: Contrasta el resumen de un ensayo clínico con lo que dicen sus resultados y detecta distorsión (spin): variable principal ausente, secundarias destacadas, comparaciones antes y después, «tendencias», conclusiones sin sostén. Escribe la conclusión que sí sostienen los datos. Úsala cuando el usuario aporte un ensayo y pida resumirlo o citarlo, o cuando revise su propio resumen antes de enviarlo.
+description: "Contrasta el resumen de un ensayo clínico con lo que dicen sus resultados y detecta distorsión (spin): variable principal ausente, secundarias destacadas, comparaciones antes y después, «tendencias», conclusiones sin sostén. Escribe la conclusión que sí sostienen los datos. Úsala cuando el usuario aporte un ensayo y pida resumirlo o citarlo, o cuando revise su propio resumen antes de enviarlo."
 ---
 
 # Resumen frente a resultados
