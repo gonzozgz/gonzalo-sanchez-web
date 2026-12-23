@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
 import { u } from '../lib/site';
 const CORREO = 'gonzalosanchez.preventiva@gmail.com';
 const formatos = [
-  ['Charla', 'De 45 a 60 minutos', 'Congresos, jornadas y sesiones clínicas.', 'Sobre IA en salud, vacunas o prevención: una idea central con evidencia, demostración en directo y turno de preguntas. Para auditorios de cualquier tamaño.'],
-  ['Taller práctico', 'De 2 a 3 horas', 'Servicios hospitalarios, sociedades científicas y colegios profesionales.', 'Cada asistente en su ordenador, con casos inventados de vuestro día a día. Hasta unas 25 personas. El Reglamento europeo de IA pide que quien la usa en una organización tenga formación suficiente (artículo 4).'],
-  ['Sesión docente', 'Por sesiones', 'Residentes, grado y posgrado de ciencias de la salud.', 'Ejercicios con rúbrica para aprender a pedir, verificar y citar. Se integra en vuestra asignatura o programa.'],
+  ['Charla', '45-60', 'minutos', 'Congresos, jornadas y sesiones clínicas.', 'Sobre IA en salud, vacunas o prevención: una idea central con evidencia, demostración en directo y turno de preguntas. Para auditorios de cualquier tamaño.'],
+  ['Taller práctico', '2-3', 'horas', 'Servicios hospitalarios, sociedades científicas y colegios profesionales.', 'Cada asistente en su ordenador, con casos inventados de vuestro día a día. Hasta unas 25 personas. El Reglamento europeo de IA pide que quien la usa en una organización tenga formación suficiente (artículo 4).'],
+  ['Sesión docente', '1 o más', 'sesiones', 'Residentes, grado y posgrado de ciencias de la salud.', 'Ejercicios con rúbrica para aprender a pedir, verificar y citar. Se integra en vuestra asignatura o programa.'],
 ];
 const temas = [
   ['Pedir bien a la IA', 'Del encargo al resultado que puedes comprobar. Un método en cuatro partes que sirve para cualquier herramienta.', 'Nivel básico'],
@@ -34,7 +35,7 @@ const faq = [
   <section class="ancho">
     <h2>Formatos</h2>
     <div class="filas">
-      {formatos.map(([t, dur, para, d]) => <div class="fila tema"><h3>{t} <span class="etiqueta">{dur}</span></h3><p><b>Para:</b> {para} {d}</p></div>)}
+      {formatos.map(([t, n, uni, para, d]) => <div class="fila dura"><p class="cifra"><b>{n}</b> {uni}</p><h3>{t}</h3><p><b>Para:</b> {para} {d}</p></div>)}
     </div>
     <p class="nota">Todos incluyen: ejemplos de vuestro servicio, material en abierto del <a href={u('biblioteca/')}>Recetario IA</a>, fuentes de cada afirmación y cero datos de pacientes.</p>
   </section>
@@ -45,10 +46,7 @@ const faq = [
     </div>
     <p class="nota">Si necesitas otro tema de IA en salud, vacunas o prevención, cuéntamelo.</p>
   </section>
-  <section class="ancho faq">
-    <h2>Preguntas frecuentes</h2>
-    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-  </section>
+  <Faq faq={faq} />
   <section class="ancho hablemos">
     <img class="foto" src={u('gonzalo.jpg')} alt="" width="120" height="120" />
     <div>

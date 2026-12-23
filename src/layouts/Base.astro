@@ -171,6 +171,10 @@ a.fila:hover::before, a.fila:focus-visible::before { opacity: 1; }
 .fila .ir { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; justify-self: end; }
 @media (max-width: 760px) { .fila .ir { justify-self: start; } }
 @media (max-width: 760px) { .fila { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } .fila .num { font-size: 44px; } }
+/* Con una cifra grande delante */
+.fila.dura { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1.4fr); }
+.cifra { line-height: 1.2; } .cifra b { display: block; font-size: 60px; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--num); white-space: nowrap; }
+@media (max-width: 760px) { .fila.dura { grid-template-columns: minmax(0, 1fr); } }
 /* Preguntas frecuentes */
 .faq details { border-bottom: 1px solid var(--linea); }
 .faq details:first-of-type { border-top: 2px solid var(--ink); }

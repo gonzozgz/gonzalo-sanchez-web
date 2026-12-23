@@ -1,0 +1,14 @@
+---
+import { u } from '../lib/site';
+interface Props { faq: string[][] }
+---
+<section class="ancho faq">
+  <div class="lado"><h2>Preguntas frecuentes</h2><img src={u('gonzalo-piensa.webp')} alt="" width="514" height="900" loading="lazy" decoding="async" /></div>
+  <div>{Astro.props.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>
+<style>
+.faq { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px 72px; align-items: end; }
+.lado { border-bottom: 2px solid var(--ink); }
+.lado img { display: block; width: 210px; height: 300px; object-fit: cover; object-position: top; margin: 0 auto; }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); gap: 0; } .lado { display: flex; justify-content: space-between; align-items: end; border: 0; } .lado img { width: 120px; height: 150px; margin: 0; } }
+</style>

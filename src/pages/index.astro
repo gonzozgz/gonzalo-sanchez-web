@@ -6,9 +6,9 @@ import { BIBLIOTECA, u } from '../lib/site';
 const recetas = await getCollection('recetas');
 // Las tres de gancho, con titular propio: el título de la receta va dentro.
 const gancho = [
-  ['pedir-fuentes-y-comprobarlas', '¿Esa cita existe o se la ha inventado la IA?', 'En un estudio de 2023, el 47 % de las referencias médicas que dio ChatGPT eran inventadas. Aprende a cazarlas en dos minutos.'],
-  ['detectar-spin-en-el-resumen', 'El resumen del ensayo te vende un éxito que no hubo', 'De 72 ensayos sin resultado en su variable principal, más de la mitad lo disfrazaban en la conclusión del resumen. Aprende a verlo antes de citarlos.'],
-  ['desmontar-un-bulo', 'Responde a un bulo sin darle más vuelo', 'El hecho primero, el bulo una sola vez y por qué engaña. Con un ejemplo sobre la vacuna de la gripe.'],
+  ['pedir-fuentes-y-comprobarlas', '54 de 115', 'referencias inventadas', '¿Esa cita existe o se la ha inventado la IA?', 'Casi la mitad de las referencias médicas que dio ChatGPT en un estudio no existían (Bhattacharyya, 2023). Aprende a cazarlas en dos minutos.'],
+  ['detectar-spin-en-el-resumen', '42 de 72', 'resúmenes adornados', 'El resumen del ensayo te vende un éxito que no hubo', 'Ensayos sin resultado en su variable principal que lo disfrazaban en la conclusión del resumen (Boutron, 2010). Aprende a verlo antes de citarlos.'],
+  ['desmontar-un-bulo', '1 vez', 'se nombra el bulo', 'Responde a un bulo sin darle más vuelo', 'El hecho primero, después el bulo y por qué engaña. Con un ejemplo sobre la vacuna de la gripe.'],
 ].filter(([id]) => recetas.some((r) => r.id === id));
 ---
 <Base titulo="IA en salud, con fuentes" descripcion="Recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario, con fuentes, con sus límites y sin datos de pacientes. Por Gonzalo Sánchez, médico preventivista." imagen="gonzalo-recorte.webp">
@@ -42,8 +42,8 @@ const gancho = [
   <section class="ancho">
     <h2>Por dónde empezar</h2>
     <div class="filas">
-      {gancho.map(([id, t, d]) => (
-        <a class="fila" href={u(`biblioteca/${id}/`)}><h3>{t}</h3><p>{d}</p><span class="ir">Abrir</span></a>
+      {gancho.map(([id, n, uni, t, d]) => (
+        <a class="fila dura" href={u(`biblioteca/${id}/`)}><p class="cifra"><b>{n}</b> {uni}</p><h3>{t}</h3><p>{d}</p></a>
       ))}
     </div>
     <p class="base">Si partes de cero: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca</a> y <a href={u('biblioteca/el-encargo-en-4-partes/')}>cómo pedir bien las cosas</a>.</p>
@@ -111,6 +111,7 @@ const gancho = [
 
   <section class="ancho">
     <div class="banda">
+      <img src={u('gonzalo-piensa.webp')} alt="" width="514" height="900" loading="lazy" decoding="async" />
       <div>
         <h2>¿Una charla o un taller para tu equipo?</h2>
         <p>Para hospitales, colegios profesionales y sociedades científicas. Con ejemplos de vuestro día a día y sin datos de pacientes.</p>
@@ -127,7 +128,9 @@ const gancho = [
 .figura { position: relative; justify-self: end; width: 100%; max-width: 400px; aspect-ratio: 1 / 1.12; display: flex; align-items: flex-end; justify-content: center; }
 .figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: var(--azul); }
 .figura img { position: relative; width: 92%; height: auto; display: block; }
-.banda { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--linea); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.banda { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--linea); display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; margin-top: 90px; }
+.banda img { display: block; width: 210px; height: 290px; object-fit: cover; object-position: top; margin-top: -90px; align-self: end; }
+@media (max-width: 760px) { .banda { grid-template-columns: 110px minmax(0, 1fr); gap: 0 18px; margin-top: 40px; } .banda img { width: 110px; height: 190px; margin-top: -40px; } .banda > div { padding: 20px 0; } .banda .boton { grid-column: 1 / -1; margin: 18px 0; justify-self: start; } }
 .banda p { color: var(--suave); margin: 0; max-width: 34em; }
 .banda h2 { margin-top: 0; }
 .vista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 28px 0 20px; }
