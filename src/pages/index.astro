@@ -3,7 +3,13 @@ import Base from '../layouts/Base.astro';
 import Aviso from '../components/Aviso.astro';
 import { getCollection } from 'astro:content';
 import { BIBLIOTECA, u } from '../lib/site';
-const recetas = (await getCollection('recetas')).slice(0, 3);
+const recetas = await getCollection('recetas');
+// Las tres de gancho, con titular propio: el título de la receta va dentro.
+const gancho = [
+  ['pedir-fuentes-y-comprobarlas', '¿Esa cita existe o se la ha inventado la IA?', 'En un estudio de 2023, el 47 % de las referencias médicas que dio ChatGPT eran inventadas. Aprende a cazarlas en dos minutos.'],
+  ['detectar-spin-en-el-resumen', 'El resumen del ensayo te vende un éxito que no hubo', 'De 72 ensayos sin resultado en su variable principal, más de la mitad lo disfrazaban en la conclusión del resumen. Aprende a verlo antes de citarlos.'],
+  ['desmontar-un-bulo', 'Responde a un bulo sin darle más vuelo', 'El hecho primero, el bulo una sola vez y por qué engaña. Con un ejemplo sobre la vacuna de la gripe.'],
+].filter(([id]) => recetas.some((r) => r.id === id));
 ---
 <Base titulo="IA en salud, con fuentes" descripcion="Recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario, con fuentes, con sus límites y sin datos de pacientes. Por Gonzalo Sánchez, médico preventivista." imagen="gonzalo-recorte.webp">
   <section class="ancho heroe">
@@ -36,10 +42,11 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   <section class="ancho">
     <h2>Por dónde empezar</h2>
     <div class="filas">
-      {recetas.map((r, i) => (
-        <a class="fila" href={u(`biblioteca/${r.id}/`)}><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{r.data.titulo}</h3><p>{r.data.resumen}</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
+      {gancho.map(([id, t, d], i) => (
+        <a class="fila" href={u(`biblioteca/${id}/`)}><span class="num">0{i + 1}</span><h3>{t}</h3><p>{d}</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
       ))}
     </div>
+    <p class="base">Si partes de cero: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca</a> y <a href={u('biblioteca/el-encargo-en-4-partes/')}>cómo pedir bien las cosas</a>.</p>
   </section>
 
   <section class="ancho">
@@ -50,25 +57,24 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
         <h3>Lo que lleva escrito</h3>
         <div class="hoja mono">
           <span><mark>SKILL.md</mark></span>
-          <span><b># El encargo en 4 partes</b></span>
-          <span>1. Lee la petición y marca qué partes tienes y cuáles faltan.</span>
-          <span>2. Si falta el contexto o la tarea, pregunta y espera.</span>
+          <span><b># Fuentes comprobables</b></span>
+          <span>Cada dato va con tres cosas: de dónde sale, cómo encontrarlo y qué dice exactamente la fuente. Si falta alguna, lo dices. No se rellena.</span>
           <span>[…]</span>
-          <span>5. Antes de entregar, repasa tu respuesta contra las cuatro partes.</span>
+          <span>Nunca reconstruyas una frase de memoria.</span>
           <span>[…]</span>
-          <span>Nunca inventes una referencia para cumplir esta parte. Un hueco honesto vale más que una cita falsa.</span>
+          <span>Una referencia a medias es peor que ninguna: parece comprobable y no lo es.</span>
         </div>
       </div>
       <div>
         <h3>Lo que cambia en tu chat</h3>
         <div class="hoja">
-          <span class="chat"><b>Tú</b><br />Hazme algo para explicar la vacuna de la gripe a mis pacientes.</span>
-          <span class="chat ia"><b>Tu IA, con la skill</b><br />Para afinarlo necesito dos cosas: ¿para quién es y dónde lo vas a usar, en una charla, un folleto o un cartel? ¿Cuánto tiempo o espacio tienes?</span>
-          <span>Sin ella puede salirte un texto correcto pero genérico, que no te sirve para la sala de espera.</span>
+          <span class="chat"><b>Tú</b><br />¿Cuántas referencias se inventa ChatGPT?</span>
+          <span class="chat ia"><b>Tu IA, con la skill</b><br /><b>Comprobado ahora:</b> con ChatGPT-3.5, el 47 % de 115 referencias médicas eran inventadas. Bhattacharyya et al., 2023, <a href="https://doi.org/10.7759/cureus.39238">doi:10.7759/cureus.39238</a>.<br /><b>Sin fuente:</b> no tengo una cifra fiable para los modelos actuales.</span>
+          <span>Te da el dato con su fuente y te dice lo que no sabe, en vez de rellenarlo.</span>
         </div>
       </div>
     </div>
-    <p><a class="enlace" href={u('biblioteca/el-encargo-en-4-partes/')}>Ver esta skill entera →</a></p>
+    <p><a class="enlace" href={u('biblioteca/pedir-fuentes-y-comprobarlas/')}>Ver esta skill entera →</a></p>
   </section>
 
   <section class="ancho pasos">
@@ -78,17 +84,17 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
         <li>
           <span class="n">01</span><h3>Elige una receta</h3>
           <p>Cada una resuelve una tarea concreta y dice con qué IA se ha probado.</p>
-          <div class="hoja" aria-hidden="true"><span class="etiqueta">Básico</span><strong>El encargo en 4 partes</strong><span>Contexto, tarea, resultado y cómo lo vas a comprobar.</span></div>
+          <div class="hoja" aria-hidden="true"><span class="etiqueta">Básico</span><strong>Pedir fuentes y comprobar que existen</strong><span>Referencias que puedes verificar en dos minutos.</span></div>
         </li>
         <li>
           <span class="n">02</span><h3>Instala la skill</h3>
           <p>Cópiala de la receta y añádela en el apartado Skills de tu IA. Se hace una vez. Si la tuya no las admite, cada receta trae un texto corto para pegar.</p>
-          <div class="hoja mono" aria-hidden="true"><span>recetas/</span><span>&nbsp;&nbsp;el-encargo-en-4-partes/</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<mark>SKILL.md</mark></span></div>
+          <div class="hoja mono" aria-hidden="true"><span>recetas/</span><span>&nbsp;&nbsp;pedir-fuentes-y-comprobarlas/</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<mark>SKILL.md</mark></span></div>
         </li>
         <li>
           <span class="n">03</span><h3>Cuéntale tu caso</h3>
           <p>La IA lee la skill sola y te pregunta lo que falte. Siempre con casos inventados.</p>
-          <div class="hoja" aria-hidden="true"><span class="chat">Prepara una charla de 20 minutos sobre vacunas del adulto para mayores de 65 años.</span><span class="pildoras"><i>Claude</i><i>Gemini</i><i>Otras con skills</i></span></div>
+          <div class="hoja" aria-hidden="true"><span class="chat">¿Qué dicen los estudios sobre vacunar de la gripe a mayores de 65 años? Es para una sesión.</span><span class="pildoras"><i>Claude</i><i>Gemini</i><i>Otras con skills</i></span></div>
         </li>
         <li>
           <span class="n">04</span><h3>Comprueba la respuesta</h3>
@@ -126,6 +132,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .banda h2 { margin-top: 0; }
 .vista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 28px 0 20px; }
 .vista > div { display: flex; flex-direction: column; }
+.base { color: var(--suave); margin-top: 20px; }
 .vista h3 { margin: 0 0 12px; }
 .vista .hoja { margin-top: 0; max-width: none; flex: 1; }
 .vista .hoja.mono { gap: 10px; }
