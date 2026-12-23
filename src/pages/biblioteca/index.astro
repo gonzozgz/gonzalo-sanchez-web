@@ -20,12 +20,11 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
     <section>
       <h2>{s.nombre}</h2>
       {(
-        <div class="rejilla3">
+        <div class="filas">
           {s.recetas.map((r) => (
-            <a class="tarjeta" href={u(`biblioteca/${r.id}/`)}>
-              <span class="etiqueta">{r.data.nivel} · {r.data.herramientas.join(', ')}</span>
+            <a class="fila tema" href={u(`biblioteca/${r.id}/`)}>
               <h3>{r.data.titulo}</h3>
-              <p>{r.data.resumen}</p>
+              <div><p>{r.data.resumen}</p><p class="etiqueta">Nivel {r.data.nivel.toLowerCase()}</p></div>
             </a>
           ))}
         </div>
@@ -34,7 +33,7 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
   ))}
   <section>
     <h2>Próximamente</h2>
-    <p class="pronto">{secciones.filter((s) => !s.recetas.length).map((s) => <span class="etiqueta">{s.nombre}</span>)}</p>
+    <p>Recetas de {new Intl.ListFormat('es').format(secciones.filter((s) => !s.recetas.length).map((s) => s.nombre.toLowerCase()))}.</p>
   </section>
   </div>
   </div>
@@ -43,9 +42,8 @@ const secciones = Object.entries(SECCIONES).map(([id, nombre]) => ({ id, nombre,
 .portada { padding: 12px 0 8px; }
 .portada h1 { font-size: clamp(48px, 8vw, 92px); font-weight: 700; margin-bottom: 10px; }
 .sub { font-size: 22px; color: var(--suave); margin: 0 0 28px; max-width: 30em; }
-.trae { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.trae li { border-top: 3px solid var(--medio); padding-top: 12px; color: var(--suave); font-size: 16px; }
-.trae b { display: block; color: var(--ink); }
-.pronto { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 600px) { .sub { font-size: 18px; } .trae { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.fila.tema { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+.fila .etiqueta { margin-top: 8px; }
+@media (max-width: 760px) { .fila.tema { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .sub { font-size: 18px; } }
 </style>

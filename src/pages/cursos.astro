@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Aviso from '../components/Aviso.astro';
+import Faq from '../components/Faq.astro';
+const bueno = 'Resúmelo en cinco líneas, cita la página de cada dato y dime qué no aparece.'.split(' ');
+const sesion = [['Idea', 2], ['Evidencia', 8], ['Caso', 6], ['Dudas', 4]] as const;
 const cursos = [
   ['Pedir bien a la IA', 'Cómo hacer un encargo que la IA entienda y tú puedas comprobar.', 'Resolverás: pedir un resumen de un documento sin que se invente nada.'],
   ['Evidencia con IA sin perder la tarde', 'Buscar, leer y resumir artículos con herramientas de IA, y saber cuándo no fiarse.', 'Resolverás: pasar de una duda clínica o de salud pública a artículos que puedes citar.'],
@@ -10,7 +13,7 @@ const faq = [
   ['¿Cuándo abre el primer curso?', 'Todavía no hay fecha. Te escribo una sola vez, cuando abra.'],
   ['¿Cuánto costará?', 'Aún no lo he decidido. Las recetas del recetario seguirán siendo gratis.'],
   ['¿Qué tengo que saber antes de empezar?', 'Nada de programación. Con haber abierto un chat de IA alguna vez te vale, y si no, se empieza ahí.'],
-  ['¿Se usan datos de pacientes?', 'Nunca. Todos los ejemplos son casos inventados.'],
+  ['¿Se usan datos de pacientes?', 'No, todos los ejemplos son casos inventados.'],
   ['¿En qué se diferencia del recetario?', 'El recetario es gratis y lo usas por tu cuenta. El curso te lo explica en vídeo, paso a paso, y termina con un ejercicio.'],
 ];
 const si = [
@@ -37,30 +40,70 @@ const no = [
   <section class="ancho">
     <h2>Qué vas a aprender</h2>
     <div class="filas">
-      {cursos.map(([t, d, r], i) => <div class="fila curso"><span class="num">0{i + 1}</span><h3>{t} <span class="etiqueta">En preparación</span></h3><p>{d}<br /><b>{r}</b></p></div>)}
+      {cursos.map(([t, d, r], i) => (
+        <div class="fila curso">
+          <div><h3>{t}</h3><p>{d}<br /><b>{r}</b></p></div>
+          <div class="demo" aria-hidden="true">
+            {i === 0 && <><p class="malo"><span>Resúmeme este documento.</span></p><p class="bueno">{bueno.map((w, j) => <><span style={`--i:${j}`}>{w}</span>{' '}</>)}</p></>}
+            {i === 1 && <><p class="cuenta"><b><i></i> de 115</b></p><p class="cita"><span>referencias inventadas por ChatGPT-3.5</span><br /><span class="sub">Bhattacharyya et al., Cureus, 2023</span></p></>}
+            {i === 2 && <><p class="cuenta minutos"><b><i></i> minutos</b></p><div class="tramos">{sesion.map(([n, m], j) => <span style={`flex:${m};--i:${j}`}><s></s>{n}</span>)}</div></>}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
   <section class="ancho">
     <h2>¿Es para ti?</h2>
     <p class="entrada">Mejor que lo sepas antes de apuntarte.</p>
     <div class="dos">
-      <div><h3>Es para ti si…</h3><div class="filas">{si.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
-      <div><h3>No es para ti si…</h3><div class="filas">{no.map((t, i) => <div class="fila tema"><span class="num">0{i + 1}</span><p>{t}</p></div>)}</div></div>
+      <div><h3>Es para ti si…</h3><div class="filas">{si.map((t) => <div class="fila tema"><p>{t}</p></div>)}</div></div>
+      <div><h3>No es para ti si…</h3><div class="filas">{no.map((t) => <div class="fila tema"><p>{t}</p></div>)}</div></div>
     </div>
   </section>
-  <section class="ancho faq">
-    <h2>Preguntas frecuentes</h2>
-    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-  </section>
+  <Faq faq={faq} />
 </Base>
+<script>
+  // Cada bloque enseña lo que aprendes: con ratón, al pasar por encima; en táctil, al llegar al centro de la pantalla.
+  const filas = document.querySelectorAll<HTMLElement>('.curso');
+  const anima = (f: HTMLElement) => { f.classList.remove('vive'); void f.offsetWidth; f.classList.add('vive'); };
+  if (matchMedia('(hover: hover)').matches) for (const f of filas) f.addEventListener('mouseenter', () => anima(f));
+  else {
+    const ver = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) anima(e.target as HTMLElement); }, { rootMargin: '-45% 0px -45% 0px' });
+    for (const f of filas) ver.observe(f);
+  }
+</script>
 <style>
 .entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
 .hueco { margin-top: 28px; }
 .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
-@media (min-width: 761px) { .dos .fila { grid-template-columns: 64px minmax(0, 1fr); padding: 22px 8px; } .dos .num { font-size: 40px; } }
+.dos .fila { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
 @media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-.fila.curso { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); }
-.curso .etiqueta { letter-spacing: 0; vertical-align: middle; margin-left: 6px; font-size: 12px; }
+.fila.curso { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 64px; padding: 36px 0; }
+.curso h3 { margin-bottom: 10px; }
+.curso:hover::before { opacity: 1; }
+/* En reposo se ve el final; .vive lo repite desde el principio */
+.demo { min-height: 132px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.fila .demo p { color: var(--ink); }
+.fila .malo { font-size: 20px; color: var(--suave); } .malo span { background: linear-gradient(var(--num), var(--num)) no-repeat 0 55% / 100% 2px; }
+.bueno { font-size: 26px; line-height: 1.25; letter-spacing: -.03em; }
+.demo .cuenta b { display: block; margin: 0; font-size: 60px; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--num); }
+.cuenta i { font-style: normal; counter-reset: c var(--c); font-variant-numeric: tabular-nums; } .cuenta i::after { content: counter(c); }
+.cuenta { --c: 54; } .minutos { --c: 20; }
+.sub { background: linear-gradient(var(--medio), var(--medio)) no-repeat 0 100% / 100% 2px; padding-bottom: 2px; }
+.tramos { display: flex; gap: 4px; font-size: 14px; color: var(--suave); }
+.tramos s { display: block; height: 14px; margin-bottom: 6px; background: var(--azul); transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .vive .malo span { animation: raya .5s .7s ease-out both; }
+  .vive .bueno span { animation: palabra .2s calc(1.2s + var(--i) * 90ms) both; }
+  .vive .cuenta { animation: cuenta 1.4s ease-out both; } .vive .minutos { animation-duration: 2.4s; animation-timing-function: linear; }
+  .vive .sub { animation: raya .6s 1.4s ease-out both; }
+  .vive .tramos s { animation: tramo .6s calc(var(--i) * .6s) linear both; }
+}
+@property --c { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes raya { from { background-size: 0 2px; } }
+@keyframes palabra { from { opacity: 0; } }
+@keyframes cuenta { from { --c: 0; } }
+@keyframes tramo { from { transform: scaleX(0); } }
 .curso p b { color: var(--ink); display: inline-block; margin-top: 6px; }
 @media (max-width: 760px) { .fila.curso { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -1,13 +1,13 @@
 ---
 // Bloque para dejar el correo. Se usa en Inicio y en Cursos.
 import { u } from '../lib/site';
-interface Props { titulo?: string; texto?: string; claro?: boolean; tema?: 'recetas' | 'cursos' }
+interface Props { titulo?: string; texto?: string; tema?: 'recetas' | 'cursos' }
 // Dos listas distintas: «recetas» (receta nueva) y «cursos» (aviso de apertura). Cada una promete solo lo suyo.
-const { tema = 'cursos', claro = false } = Astro.props;
-const T = { recetas: { titulo: 'Recetas nuevas, en tu correo', texto: 'Un correo cuando publique una receta nueva. Sin publicidad.', asunto: 'Avísame de recetas nuevas', que: 'recetas nuevas' }, cursos: { titulo: 'Aviso del primer curso', texto: 'Un solo correo, cuando abra el primer curso. Las recetas son aparte.', asunto: 'Avísame del primer curso', que: 'la apertura de los cursos' } }[tema];
+const { tema = 'cursos' } = Astro.props;
+const T = { recetas: { titulo: 'Recetas nuevas, en tu correo', texto: 'Un correo cuando publique una receta nueva, sin publicidad.', asunto: 'Avísame de recetas nuevas', que: 'recetas nuevas' }, cursos: { titulo: 'Aviso del primer curso', texto: 'Un solo correo, cuando abra el primer curso. Las recetas son aparte.', asunto: 'Avísame del primer curso', que: 'la apertura de los cursos' } }[tema];
 const { titulo = T.titulo, texto = T.texto } = Astro.props;
 ---
-<div class:list={["aviseme", { claro }]}>
+<div class="aviseme">
   <div>
     <h2>{titulo}</h2>
     <p>{texto}</p>
@@ -28,18 +28,11 @@ const { titulo = T.titulo, texto = T.texto } = Astro.props;
   });
 </script>
 <style>
-.aviseme { background: linear-gradient(160deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-.aviseme h2 { color: var(--claro); margin-bottom: 6px; } .aviseme p { margin: 0; color: #d9f6f7; }
+.aviseme { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--linea); padding: 32px 0; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+.aviseme h2 { margin-bottom: 6px; } .aviseme p { margin: 0; color: var(--suave); }
 .lista { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; flex: 1 1 340px; max-width: 520px; }
-.lista input[type=email] { font: inherit; padding: 12px 14px; border-radius: 10px; border: 0; min-height: 44px; }
-.consiente { grid-column: 1 / -1; font-size: 13px; color: #d9f6f7; display: block; }
-.consiente input { width: 16px; height: 16px; margin: 0 6px 0 0; vertical-align: -3px; } .consiente a { color: var(--claro); }
+.lista input[type=email] { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--linea); min-height: 44px; }
+.consiente { grid-column: 1 / -1; font-size: 13px; color: var(--suave); display: block; }
+.consiente input { width: 16px; height: 16px; margin: 0 6px 0 0; vertical-align: -3px; } .consiente a { color: var(--ink); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.aviseme .boton { background: var(--claro); color: var(--cian); }
-.aviseme .boton.sec { background: transparent; color: #fff; border: 2px solid var(--claro); }
-.aviseme.claro { background: var(--caja); color: var(--ink); border: 1.5px solid var(--linea); border-left: 6px solid var(--medio); }
-.aviseme.claro h2 { color: var(--ink); } .aviseme.claro p, .aviseme.claro .consiente { color: var(--suave); }
-.aviseme.claro .consiente a { color: var(--ink); }
-.aviseme.claro input[type=email] { border: 1.5px solid var(--linea); }
-.aviseme.claro .boton { background: var(--cian); color: #fff; }
 </style>
