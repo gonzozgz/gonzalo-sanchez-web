@@ -1,0 +1,16 @@
+Compara el resumen de este ensayo con lo que dicen sus resultados. Trabaja solo con el texto que te adjunto.
+
+[adjunta el PDF del artículo completo o pega el texto entero, no solo el resumen]
+
+1. Variable principal: cuál es según el apartado de métodos (o el registro, si aparece) y dónde lo dice.
+2. Resultado de la variable principal: cifra en cada grupo, diferencia, intervalo de confianza y p, con la tabla, apartado o página.
+3. Tabla de dos columnas, «Qué dice el resumen» y «Qué dice el texto completo», para: variable principal, resultados que se destacan, efectos adversos y conclusión.
+4. Señala si aparece alguna de estas formas de distorsión, copiando la frase:
+   - Destacar variables secundarias o subgrupos cuando la principal no fue significativa.
+   - Comparar antes y después dentro de un grupo en vez de entre grupos.
+   - Hablar de «tendencia» o de resultado «prometedor».
+   - Concluir eficacia o seguridad sin que los datos lo sostengan.
+   - Título que afirma un beneficio.
+5. Escribe la conclusión que sí sostienen los datos, en una o dos frases.
+
+Si solo tengo el resumen, dime que no puedes hacer la comparación.

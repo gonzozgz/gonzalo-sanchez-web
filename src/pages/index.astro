@@ -3,13 +3,19 @@ import Base from '../layouts/Base.astro';
 import Aviso from '../components/Aviso.astro';
 import { getCollection } from 'astro:content';
 import { BIBLIOTECA, u } from '../lib/site';
-const recetas = (await getCollection('recetas')).slice(0, 3);
+const recetas = await getCollection('recetas');
+// Las tres de gancho, con titular propio: el título de la receta va dentro.
+const gancho = [
+  ['pedir-fuentes-y-comprobarlas', '¿Esa cita existe o se la ha inventado la IA?', 'En un estudio de 2023, el 47 % de las referencias médicas que dio ChatGPT eran inventadas. Aprende a cazarlas en dos minutos.'],
+  ['detectar-spin-en-el-resumen', 'El resumen del ensayo te vende un éxito que no hubo', 'De 72 ensayos sin resultado en su variable principal, más de la mitad lo disfrazaban en la conclusión del resumen. Aprende a verlo antes de citarlos.'],
+  ['desmontar-un-bulo', 'Responde a un bulo sin darle más vuelo', 'El hecho primero, el bulo una sola vez y por qué engaña. Con un ejemplo sobre la vacuna de la gripe.'],
+].filter(([id]) => recetas.some((r) => r.id === id));
 ---
 <Base titulo="IA en salud, con fuentes" descripcion="Recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario, con fuentes, con sus límites y sin datos de pacientes. Por Gonzalo Sánchez, médico preventivista." imagen="gonzalo-recorte.webp">
   <section class="ancho heroe">
     <div>
       <h1>Hola, soy <b>Gonzalo</b></h1>
-      <p class="entrada">Médico preventivista. Aquí comparto recetas gratuitas para usar ChatGPT, Gemini o Claude en tu trabajo sanitario: <b>con sus fuentes</b>, con sus límites y <b>sin datos de pacientes</b>.</p>
+      <p class="entrada">Uso la IA a diario en mi trabajo y aquí te dejo lo que me funciona: recetas gratuitas para ChatGPT, Gemini o Claude, <b>con sus fuentes</b>, con sus límites y <b>sin datos de pacientes</b>.</p>
       <p class="botones"><a class="boton" href={u('biblioteca/')}>Ver el {BIBLIOTECA}</a> <a class="enlace" href={u('sobre-mi/')}>Quién soy →</a></p>
     </div>
     <div class="figura"><img src={u('gonzalo-recorte.webp')} alt="Gonzalo Sánchez con bata" width="700" height="828" /></div>
@@ -26,7 +32,7 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   <section class="ancho">
     <h2>Qué hay aquí</h2>
     <div class="filas">
-      <a class="fila" href={u('biblioteca/')}><span class="num">01</span><h3>{BIBLIOTECA}</h3><p>Textos listos para copiar y pegar en tu IA, con un ejemplo, sus límites y sus fuentes. Gratis.</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
+      <a class="fila" href={u('biblioteca/')}><span class="num">01</span><h3>{BIBLIOTECA}</h3><p>Skills para tu IA, explicadas, con un ejemplo, sus límites y sus fuentes. Gratis.</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
       <a class="fila" href={u('formacion/')}><span class="num">02</span><h3>Formación</h3><p>Ponencias y talleres para equipos sanitarios que quieren usar la IA con método.</p><span class="ir">Ver <span aria-hidden="true">→</span></span></a>
       <a class="fila" href={u('cursos/')}><span class="num">03</span><h3>Cursos</h3><p>Lecciones cortas, en preparación. Aparte de las recetas: un solo aviso, cuando abra el primero.</p><span class="ir">Ver <span aria-hidden="true">→</span></span></a>
       <a class="fila" href={u('senales/')}><span class="num">04</span><h3>Señales de un texto poco fiable</h3><p>Ocho comprobaciones para saber si te puedes creer un texto de IA en salud, con estudios que lo respaldan.</p><span class="ir">Leer <span aria-hidden="true">→</span></span></a>
@@ -34,19 +40,41 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
   </section>
 
   <section class="ancho">
-    <h2>Una receta, <b>por dentro</b></h2>
+    <h2>Por dónde empezar</h2>
+    <div class="filas">
+      {gancho.map(([id, t, d], i) => (
+        <a class="fila" href={u(`biblioteca/${id}/`)}><span class="num">0{i + 1}</span><h3>{t}</h3><p>{d}</p><span class="ir">Abrir <span aria-hidden="true">→</span></span></a>
+      ))}
+    </div>
+    <p class="base">Si partes de cero: <a href={u('biblioteca/datos-que-no-meter/')}>qué datos de pacientes no meter nunca</a> y <a href={u('biblioteca/el-encargo-en-4-partes/')}>cómo pedir bien las cosas</a>.</p>
+  </section>
+
+  <section class="ancho">
+    <h2>Cada receta lleva <b>una skill</b></h2>
+    <p class="entrada">Una skill es un archivo con instrucciones que guardas una vez en tu IA. Cuando le pides algo que encaja, lo lee sola y trabaja con ese método. Así no tienes que escribir el prompt perfecto cada vez.</p>
     <div class="vista">
-      <div class="hoja mono" aria-label="Ejemplo de receta rellenada: contexto, tarea, resultado y comprobación">
-        <span><b>Contexto</b></span><span>Soy médica de familia y preparo una charla de 20 minutos para mayores de 65 años.</span>
-        <span><b>Tarea</b></span><span>Resume qué vacunas del adulto recomienda el calendario vigente.</span>
-        <span><b>Resultado</b></span><span>Una diapositiva por vacuna, con lenguaje llano.</span>
-        <span><b>Comprobación</b></span><span>Cada dato con su enlace y la frase literal de donde sale.</span>
+      <div>
+        <h3>Lo que lleva escrito</h3>
+        <div class="hoja mono">
+          <span><mark>SKILL.md</mark></span>
+          <span><b># Fuentes comprobables</b></span>
+          <span>Cada dato va con tres cosas: de dónde sale, cómo encontrarlo y qué dice exactamente la fuente. Si falta alguna, lo dices. No se rellena.</span>
+          <span>[…]</span>
+          <span>Nunca reconstruyas una frase de memoria.</span>
+          <span>[…]</span>
+          <span>Una referencia a medias es peor que ninguna: parece comprobable y no lo es.</span>
+        </div>
       </div>
       <div>
-        <p>Cada receta tiene estas cuatro partes: <b>contexto, tarea, resultado y cómo lo vas a comprobar</b>. Tú cambias lo que va entre corchetes por tu caso y la pegas en la IA que uses.</p>
-        <p><a class="enlace" href={u('biblioteca/el-encargo-en-4-partes/')}>Abrir esta receta →</a></p>
+        <h3>Lo que cambia en tu chat</h3>
+        <div class="hoja">
+          <span class="chat"><b>Tú</b><br />¿Cuántas referencias se inventa ChatGPT?</span>
+          <span class="chat ia"><b>Tu IA, con la skill</b><br /><b>Comprobado ahora:</b> con ChatGPT-3.5, el 47 % de 115 referencias médicas eran inventadas. Bhattacharyya et al., 2023, <a href="https://doi.org/10.7759/cureus.39238">doi:10.7759/cureus.39238</a>.<br /><b>Sin fuente:</b> no tengo una cifra fiable para los modelos actuales.</span>
+          <span>Te da el dato con su fuente y te dice lo que no sabe, en vez de rellenarlo.</span>
+        </div>
       </div>
     </div>
+    <p><a class="enlace" href={u('biblioteca/pedir-fuentes-y-comprobarlas/')}>Ver esta skill entera →</a></p>
   </section>
 
   <section class="ancho pasos">
@@ -56,17 +84,17 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
         <li>
           <span class="n">01</span><h3>Elige una receta</h3>
           <p>Cada una resuelve una tarea concreta y dice con qué IA se ha probado.</p>
-          <div class="hoja" aria-hidden="true"><span class="etiqueta">Básico</span><strong>El encargo en 4 partes</strong><span>Contexto, tarea, resultado y cómo lo vas a comprobar.</span></div>
+          <div class="hoja" aria-hidden="true"><span class="etiqueta">Básico</span><strong>Pedir fuentes y comprobar que existen</strong><span>Referencias que puedes verificar en dos minutos.</span></div>
         </li>
         <li>
-          <span class="n">02</span><h3>Copia el texto</h3>
-          <p>Cambia lo que va entre corchetes por tu caso. Siempre con casos inventados.</p>
-          <div class="hoja mono" aria-hidden="true"><span>## Contexto</span><span><mark>[Para quién es y qué tienes delante]</mark></span><span>## Tarea</span><span><mark>[Qué quieres, en una frase]</mark></span><span>## Cómo lo voy a comprobar</span><span><mark>[Fuentes con enlace]</mark></span></div>
+          <span class="n">02</span><h3>Instala la skill</h3>
+          <p>Cópiala de la receta y añádela en el apartado Skills de tu IA. Se hace una vez. Si la tuya no las admite, cada receta trae un texto corto para pegar.</p>
+          <div class="hoja mono" aria-hidden="true"><span>recetas/</span><span>&nbsp;&nbsp;pedir-fuentes-y-comprobarlas/</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<mark>SKILL.md</mark></span></div>
         </li>
         <li>
-          <span class="n">03</span><h3>Pégalo en tu IA</h3>
-          <p>En un chat nuevo de ChatGPT, Gemini o Claude. Vale la que ya uses.</p>
-          <div class="hoja" aria-hidden="true"><span class="chat">Contexto: soy médica de familia y doy una charla de 20 minutos a pacientes mayores de 65 años…</span><span class="pildoras"><i>ChatGPT</i><i>Gemini</i><i>Claude</i></span></div>
+          <span class="n">03</span><h3>Cuéntale tu caso</h3>
+          <p>La IA lee la skill sola y te pregunta lo que falte. Siempre con casos inventados.</p>
+          <div class="hoja" aria-hidden="true"><span class="chat">¿Qué dicen los estudios sobre vacunar de la gripe a mayores de 65 años? Es para una sesión.</span><span class="pildoras"><i>Claude</i><i>Gemini</i><i>Otras con skills</i></span></div>
         </li>
         <li>
           <span class="n">04</span><h3>Comprueba la respuesta</h3>
@@ -74,19 +102,6 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
           <div class="hoja lista" aria-hidden="true"><span>Abre cada enlace</span><span>Busca la frase literal de cada cifra</span><span>Lo que no puedas comprobar, fuera</span></div>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <section class="ancho">
-    <h2>Por dónde empezar</h2>
-    <div class="rejilla3">
-      {recetas.map((r) => (
-        <a class="tarjeta" href={u(`biblioteca/${r.id}/`)}>
-          <span class="etiqueta">{r.data.nivel}</span>
-          <h3>{r.data.titulo}</h3>
-          <p>{r.data.resumen}</p>
-        </a>
-      ))}
     </div>
   </section>
 
@@ -112,11 +127,16 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .figura { position: relative; justify-self: end; width: 100%; max-width: 400px; aspect-ratio: 1 / 1.12; display: flex; align-items: flex-end; justify-content: center; }
 .figura::before { content: ""; position: absolute; inset: 14% 4% 0; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 30%, var(--claro), var(--medio)); }
 .figura img { position: relative; width: 92%; height: auto; display: block; }
-.banda { background: linear-gradient(180deg, var(--cian), #0b5a60); color: #fff; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
-.banda p { color: #d9f6f7; margin: 0; }
-.banda .boton { background: var(--claro); color: var(--cian); border-color: var(--claro); }
-.vista { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-.vista .hoja { margin-top: 0; max-width: none; gap: 4px; }
+.banda { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--linea); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.banda p { color: var(--suave); margin: 0; max-width: 34em; }
+.banda h2 { margin-top: 0; }
+.vista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 28px 0 20px; }
+.vista > div { display: flex; flex-direction: column; }
+.base { color: var(--suave); margin-top: 20px; }
+.vista h3 { margin: 0 0 12px; }
+.vista .hoja { margin-top: 0; max-width: none; flex: 1; }
+.vista .hoja.mono { gap: 10px; }
+.vista .ia { background: var(--caja); border-color: var(--medio); }
 .vista .hoja b { color: var(--ink); }
 @media (max-width: 760px) { .vista { grid-template-columns: minmax(0, 1fr); } }
 .enlace { font-weight: 700; margin-left: 0; align-self: center; }
@@ -133,11 +153,13 @@ const recetas = (await getCollection('recetas')).slice(0, 3);
 .pasos .n { font-size: 15px; font-weight: 700; color: var(--num); letter-spacing: .04em; }
 .pasos h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 2px 0 6px; }
 .pasos p { margin: 0; color: var(--suave); max-width: 30em; }
-.hoja { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 16px; background: var(--bg); border: 1.5px solid var(--cian); border-radius: 14px; padding: 22px; box-shadow: 8px 8px 0 var(--claro); max-width: 460px; }
+.hoja { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 16px; background: var(--bg); border: 1.5px solid var(--cian); border-radius: 14px; padding: 22px; box-shadow: 0 14px 34px -18px rgba(0,52,55,.35); max-width: 460px; transition: transform .25s, box-shadow .25s; }
+.hoja:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -18px rgba(0,52,55,.45); }
 .hoja strong { font-size: 24px; letter-spacing: -0.03em; line-height: 1.1; }
 .hoja > span { color: var(--suave); }
 .hoja.mono { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; gap: 2px; }
 .hoja mark { background: var(--claro); color: var(--cian); padding: 0 .2em; }
+@media (prefers-reduced-motion: no-preference) { .hoja mark { background-image: linear-gradient(var(--claro), var(--claro)); background-color: transparent; background-repeat: no-repeat; background-size: 0 100%; animation: resaltar .9s .3s ease-out forwards; } @keyframes resaltar { to { background-size: 100% 100%; } } }
 .hoja .chat { border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 14px; color: var(--ink); align-self: stretch; }
 .pildoras { display: flex; flex-wrap: wrap; gap: 8px; }
 .pildoras i { font-style: normal; font-size: 13px; font-weight: 700; border: 1.5px solid var(--linea); border-radius: 999px; padding: 3px 10px; }

@@ -1,0 +1,21 @@
+Ayúdame a responder a un bulo de salud. El dato que lo desmiente te lo doy yo: no añadas otros.
+
+BULO, TAL COMO CIRCULA: [texto]
+DÓNDE Y PARA QUIÉN RESPONDO: [red social, charla, nota del centro; público general, familias, mayores...]
+DATO QUE LO DESMIENTE Y SU FUENTE OFICIAL: [dato + enlace]
+
+Dame:
+1. La respuesta en cuatro pasos:
+   - Hecho: lo cierto, en una o dos frases claras.
+   - Aviso: una frase que anuncia que viene una idea falsa, mencionándola una sola vez.
+   - Por qué engaña: qué tiene de verosímil y dónde está el error.
+   - Hecho otra vez, con otras palabras.
+2. Qué técnica usa el bulo: expertos falsos, datos escogidos, expectativas imposibles, conspiración o falacia lógica. En una línea.
+3. Una versión corta (menos de 60 palabras) para responder a un comentario. Cuéntalas una a una antes de darla.
+4. Dos titulares posibles que afirmen el hecho en positivo: sin repetir el bulo, sin preguntas y sin negaciones del tipo «no causa...» o «no aumenta...».
+
+Reglas:
+- Respeto total a quien duda. El humor, si lo hay, va contra el bulo.
+- La idea falsa aparece solo en el aviso. En el hecho y en la versión corta di lo que sí se sabe, sin nombrarla ni negarla.
+- No uses más datos que el que te he dado. Si hace falta otro para que la explicación se sostenga, pídemelo.
+- No des consejos para una persona concreta.
