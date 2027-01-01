@@ -11,12 +11,18 @@ export const SECCIONES: Record<string, string> = {
   agentes: 'Agentes',
 };
 
+// Enlace del formulario de Brevo (sibforms.com). Vacío: el alta llega por correo.
+export const LISTA = '';
+
 export const REDES = [
   { nombre: 'Instagram', url: 'https://www.instagram.com/gonzalosanchezpreventiva/' },
   { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/gonsanchezg/' },
   { nombre: 'YouTube', url: 'https://www.youtube.com/channel/UCPJ2q3YraXXJOz_QK-LIqGg' },
   { nombre: 'TikTok', url: 'https://www.tiktok.com/@gonzalosanchezpreventiva' },
 ];
+
+// Código de GoatCounter (la parte «xxx» de xxx.goatcounter.com). Vacío: la web no mide nada.
+export const CONTADOR = '';
 
 export const u = (p = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 

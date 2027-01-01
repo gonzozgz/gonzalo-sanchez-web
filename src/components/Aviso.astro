@@ -1,38 +1,40 @@
 ---
-// Bloque para dejar el correo. Se usa en Inicio y en Cursos.
-import { u } from '../lib/site';
-interface Props { titulo?: string; texto?: string; tema?: 'recetas' | 'cursos' }
-// Dos listas distintas: «recetas» (receta nueva) y «cursos» (aviso de apertura). Cada una promete solo lo suyo.
-const { tema = 'cursos' } = Astro.props;
-const T = { recetas: { titulo: 'Recetas nuevas, en tu correo', texto: 'Un correo cuando publique una receta nueva, sin publicidad.', asunto: 'Avísame de recetas nuevas', que: 'recetas nuevas' }, cursos: { titulo: 'Aviso del primer curso', texto: 'Un solo correo, cuando abra el primer curso. Las recetas son aparte.', asunto: 'Avísame del primer curso', que: 'la apertura de los cursos' } }[tema];
-const { titulo = T.titulo, texto = T.texto } = Astro.props;
+// Bloque para dejar el correo. Se usa en Inicio, Cursos y Lista de espera. Una sola lista y una sola promesa:
+// lo mismo que dice el formulario de Brevo (skills y clase gratuitas; las novedades, solo con la casilla).
+import { LISTA, u } from '../lib/site';
+interface Props { titulo?: string; tema?: 'recetas' | 'cursos' }
+const { tema = 'cursos', titulo = tema === 'recetas' ? 'Mis skills, en tu correo' : 'Lista de espera' } = Astro.props;
 ---
 <div class="aviseme">
   <div>
     <h2>{titulo}</h2>
-    <p>{texto}</p>
+    <p>Te mando juntas mis skills gratuitas y, cuando la grabe, la clase gratuita para aprender a usarlas.{tema === 'cursos' && ' Si marcas la casilla de novedades, también te aviso cuando abra el primer curso.'}</p>
   </div>
-  <form class="lista" id="lista" data-asunto={T.asunto}>
+  {LISTA ? <a class="boton" href={LISTA} data-mide="apuntarse">Apuntarme</a> :
+  <form class="lista" id="lista">
     <label class="oculto" for="correo">Tu correo</label>
     <input id="correo" name="correo" type="email" required placeholder="tu@correo.com" autocomplete="email" />
-    <button class="boton" type="submit">Avísame</button>
-    <label class="consiente"><input type="checkbox" required /> Acepto que Gonzalo Sánchez use mi correo solo para avisarme de {T.que}. Puedo darme de baja cuando quiera. <a href={u('privacidad/')}>Política de privacidad</a>.</label>
-  </form>
+    <button class="boton" type="submit">Apuntarme</button>
+    <label class="consiente"><input id="novedades" type="checkbox" /> Quiero que además me avises de la formación y las skills que vengan después, incluidas las de pago.</label>
+    <p class="consiente">Uso tu correo solo para esto y te das de baja cuando quieras. <a href={u('privacidad/')}>Política de privacidad</a>.</p>
+  </form>}
 </div>
 <script>
-  // shortcut: sin servicio de listas aún, el alta llega por correo; cambiar al formulario de MailerLite cuando exista la cuenta
+  // shortcut: sin LISTA el alta llega por correo y se contesta a mano; se acaba al poner el enlace de Brevo
   document.getElementById('lista')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const correo = (document.getElementById('correo') as HTMLInputElement).value;
-    location.href = 'mailto:gonzalosanchez.preventiva@gmail.com?subject=' + encodeURIComponent(e.target.dataset.asunto) + '&body=' + encodeURIComponent(e.target.dataset.asunto + ' en: ' + correo + '\nHe leído y acepto la política de privacidad.');
+    const valor = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const cuerpo = `Mándame las skills y la clase gratuitas a: ${valor('correo').value}\nAvísame también de la formación y las skills que vengan después, incluidas las de pago: ${valor('novedades').checked ? 'sí' : 'no'}`;
+    location.href = 'mailto:gonzalosanchez.preventiva@gmail.com?subject=' + encodeURIComponent('Quiero las skills de IA') + '&body=' + encodeURIComponent(cuerpo);
   });
 </script>
 <style>
 .aviseme { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--linea); padding: 32px 0; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-.aviseme h2 { margin-bottom: 6px; } .aviseme p { margin: 0; color: var(--suave); }
+.aviseme h2 { margin-bottom: 6px; } .aviseme p { margin: 0; color: var(--suave); max-width: 34em; }
 .lista { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; flex: 1 1 340px; max-width: 520px; }
 .lista input[type=email] { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--linea); min-height: 44px; }
-.consiente { grid-column: 1 / -1; font-size: 13px; color: var(--suave); display: block; }
+.aviseme .consiente { grid-column: 1 / -1; font-size: 13px; color: var(--suave); display: block; }
 .consiente input { width: 16px; height: 16px; margin: 0 6px 0 0; vertical-align: -3px; } .consiente a { color: var(--ink); }
+@media (max-width: 400px) { .lista { grid-template-columns: 1fr; } }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 </style>

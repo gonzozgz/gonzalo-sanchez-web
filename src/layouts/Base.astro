@@ -1,5 +1,5 @@
 ---
-import { BIBLIOTECA, REDES, u } from '../lib/site';
+import { BIBLIOTECA, CONTADOR, REDES, u } from '../lib/site';
 interface Props { titulo: string; descripcion?: string; imagen?: string }
 const { titulo, imagen = 'gonzalo.jpg', descripcion = 'IA en salud, en castellano, con fuentes y sin datos de pacientes. Por Gonzalo Sánchez, médico de Medicina Preventiva y Salud Pública.' } = Astro.props;
 const nav = [
@@ -8,6 +8,7 @@ const nav = [
   ['cursos/', 'Cursos'],
   ['sobre-mi/', 'Sobre mí'],
 ];
+const medidor = CONTADOR ? ` https://${CONTADOR}.goatcounter.com` : '';
 const ruta = Astro.url.pathname;
 const canonica = new URL(ruta, Astro.site).href;
 const og = new URL(u(imagen), Astro.site).href;
@@ -23,7 +24,7 @@ const jsonld = esInicio ? { '@context': 'https://schema.org', '@graph': [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content={`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:${medidor}; font-src 'self'; connect-src 'self'${medidor}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'`} />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>{titulo} | Gonzalo Sánchez</title>
   <meta name="description" content={descripcion} />
@@ -61,7 +62,19 @@ const jsonld = esInicio ? { '@context': 'https://schema.org', '@graph': [
       <p>Textos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a> y código con licencia MIT.</p>
     </div>
   </footer>
+  {CONTADOR && <script is:inline async data-goatcounter={`${medidor.trim()}/count`} src={u('contador.js')}></script>}
   <script>
+    // Clics que cuenta el medidor (si está activado): altas, copias, correo y salidas
+    const cuenta = (path: string) => (window as any).goatcounter?.count?.({ path, event: true });
+    addEventListener('click', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('a[href], .copiar');
+      if (!el) return;
+      if (el.dataset.mide) cuenta(el.dataset.mide);
+      else if (el.dataset.copia) cuenta(`copiar-${el.dataset.copia}${location.pathname}`);
+      else if (el instanceof HTMLAnchorElement && el.protocol === 'mailto:') cuenta('correo');
+      else if (el instanceof HTMLAnchorElement && el.host !== location.host) cuenta(`salida-${el.host}${el.pathname}`);
+    });
+    addEventListener('submit', () => cuenta('apuntarse'));
     // Enlaces a otras webs (redes, fuentes) en pestaña nueva
     for (const a of document.querySelectorAll('a[href^="http"]')) if (a.host !== location.host) { a.target = '_blank'; a.rel = (a.rel + ' noopener').trim(); }
     // Índice lateral: se monta con los h2 de la zona marcada y resalta el que estás leyendo
