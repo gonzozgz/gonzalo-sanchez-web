@@ -18,6 +18,9 @@ export const REDES = [
   { nombre: 'TikTok', url: 'https://www.tiktok.com/@gonzalosanchezpreventiva' },
 ];
 
+// Código de GoatCounter (la parte «xxx» de xxx.goatcounter.com). Vacío: la web no mide nada.
+export const CONTADOR = '';
+
 export const u = (p = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 
 export const fecha = (d?: Date) =>
