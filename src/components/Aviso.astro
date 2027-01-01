@@ -1,10 +1,10 @@
 ---
-// Bloque para dejar el correo. Se usa en Inicio y en Cursos.
-import { u } from '../lib/site';
+// Bloque para dejar el correo. Se usa en Inicio, Cursos y Lista de espera.
+import { LISTA, u } from '../lib/site';
 interface Props { titulo?: string; texto?: string; tema?: 'recetas' | 'cursos' }
-// Dos listas distintas: «recetas» (receta nueva) y «cursos» (aviso de apertura). Cada una promete solo lo suyo.
+// Dos listas distintas: «recetas» (receta nueva) y «cursos» (lista de espera). Cada una promete solo lo suyo.
 const { tema = 'cursos' } = Astro.props;
-const T = { recetas: { titulo: 'Recetas nuevas, en tu correo', texto: 'Un correo cuando publique una receta nueva, sin publicidad.', asunto: 'Avísame de recetas nuevas', que: 'recetas nuevas' }, cursos: { titulo: 'Aviso del primer curso', texto: 'Un solo correo, cuando abra el primer curso. Las recetas son aparte.', asunto: 'Avísame del primer curso', que: 'la apertura de los cursos' } }[tema];
+const T = { recetas: { titulo: 'Recetas nuevas, en tu correo', texto: 'Un correo cuando publique una receta nueva, sin publicidad.', asunto: 'Avísame de recetas nuevas', que: 'recetas nuevas' }, cursos: { titulo: 'Lista de espera', texto: 'Te escribo cuando abra la formación y las skills de IA para sanitarios. Antes, como mucho, alguna noticia de cómo va.', asunto: 'Apúntame a la lista de espera', que: 'la formación y las skills de IA, cuándo abren y cómo van' } }[tema];
 const { titulo = T.titulo, texto = T.texto } = Astro.props;
 ---
 <div class="aviseme">
@@ -12,15 +12,16 @@ const { titulo = T.titulo, texto = T.texto } = Astro.props;
     <h2>{titulo}</h2>
     <p>{texto}</p>
   </div>
+  {tema === 'cursos' && LISTA ? <a class="boton" href={LISTA}>Apuntarme</a> :
   <form class="lista" id="lista" data-asunto={T.asunto}>
     <label class="oculto" for="correo">Tu correo</label>
     <input id="correo" name="correo" type="email" required placeholder="tu@correo.com" autocomplete="email" />
     <button class="boton" type="submit">Avísame</button>
     <label class="consiente"><input type="checkbox" required /> Acepto que Gonzalo Sánchez use mi correo solo para avisarme de {T.que}. Puedo darme de baja cuando quiera. <a href={u('privacidad/')}>Política de privacidad</a>.</label>
-  </form>
+  </form>}
 </div>
 <script>
-  // shortcut: sin servicio de listas aún, el alta llega por correo; cambiar al formulario de MailerLite cuando exista la cuenta
+  // shortcut: sin LISTA (y siempre en recetas) el alta llega por correo; pasar a Brevo cuando exista la cuenta
   document.getElementById('lista')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const correo = (document.getElementById('correo') as HTMLInputElement).value;

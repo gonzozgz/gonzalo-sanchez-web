@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Aviso from '../components/Aviso.astro';
+import { BIBLIOTECA, u } from '../lib/site';
+---
+<Base titulo="Lista de espera" descripcion="Apúntate y te aviso cuando abra la formación y las skills de IA para médicos y sanitarios.">
+  <section class="ancho">
+    <h1>Usa la IA en tu trabajo <b>sin fiarte a ciegas</b></h1>
+    <p class="entrada">Estoy preparando formación y skills de IA para médicos y otros sanitarios. Una skill son instrucciones que pegas en el chat para que haga una tarea como tú la harías.</p>
+    <div class="hueco"><Aviso tema="cursos" titulo="Apúntate" /></div>
+  </section>
+  <section class="ancho">
+    <h2>Mientras tanto</h2>
+    <p class="entrada">El <a href={u('biblioteca/')}>{BIBLIOTECA}</a> es gratis, trae las fuentes de cada receta y usa siempre casos inventados.</p>
+  </section>
+</Base>
+<style>
+.entrada { font-size: 20px; color: var(--suave); max-width: 40em; }
+.hueco { margin-top: 28px; }
+</style>
