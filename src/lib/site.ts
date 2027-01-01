@@ -11,6 +11,9 @@ export const SECCIONES: Record<string, string> = {
   agentes: 'Agentes',
 };
 
+// Enlace del formulario de Brevo (sibforms.com). Vacío: el alta llega por correo.
+export const LISTA = '';
+
 export const REDES = [
   { nombre: 'Instagram', url: 'https://www.instagram.com/gonzalosanchezpreventiva/' },
   { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/gonsanchezg/' },

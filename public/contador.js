@@ -1,4 +1,4 @@
-// GoatCounter: https://www.goatcounter.com
+// GoatCounter: https://www.goatcounter.com (copia local; solo se han traducido los dos avisos)
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
 ;(function() {
 	'use strict';
@@ -238,11 +238,11 @@
 	if (location.hash === '#toggle-goatcounter') {
 		if (localStorage.getItem('skipgc') === 't') {
 			localStorage.removeItem('skipgc', 't')
-			alert('GoatCounter tracking is now ENABLED in this browser.')
+			alert('Este navegador vuelve a contar en las estadísticas de la web.')
 		}
 		else {
 			localStorage.setItem('skipgc', 't')
-			alert('GoatCounter tracking is now DISABLED in this browser until ' + location + ' is loaded again.')
+			alert('Hecho: este navegador ya no cuenta en las estadísticas de la web. Para volver a contar, pulsa otra vez el mismo enlace.')
 		}
 	}
 

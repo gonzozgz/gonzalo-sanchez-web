@@ -1,28 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CONTADOR } from '../lib/site';
+import { CONTADOR, LISTA, u } from '../lib/site';
 const CORREO = 'gonzalosanchez.preventiva@gmail.com';
 ---
 <Base titulo="Política de privacidad" descripcion="Qué datos recoge esta web, para qué y cómo darte de baja.">
   <section class="ancho texto">
     <h1>Política de <b>privacidad</b></h1>
-    <p>Última actualización: 20 de diciembre de 2026.</p>
+    <p>Última actualización: 1 de enero de 2027.</p>
     <h2>Quién trata tus datos</h2>
     <p>Gonzalo Sánchez García. Contacto: <a href={`mailto:${CORREO}`}>{CORREO}</a></p>
     <h2>Qué datos y para qué</h2>
-    <p>Solo tu correo electrónico, si lo dejas en el formulario de avisos, para escribirte solo de lo que elijas: recetas nuevas o la apertura de los cursos. No se usa para nada más ni se cede a nadie.</p>
+    <p>Tu correo electrónico, si me lo dejas, para mandarte las skills y la clase gratuitas que pides. Solo si marcas la casilla de novedades, también para avisarte de la formación y las skills que vengan después, incluidas las de pago. No se usa para nada más ni se cede a nadie.</p>
+    {LISTA && <p>Si en el formulario indicas tu profesión, que es opcional, la uso para saber qué preparar.</p>}
     <h2>Quién más lo ve</h2>
-    <p>Hoy el formulario abre tu programa de correo y me llega un mensaje desde tu propia cuenta, así que lo ve tu proveedor de correo y el mío (Google). Cuando pase a una herramienta de envío de boletines, actualizaré esta página con su nombre y dónde guarda los datos antes de usarla.</p>
-    <p>La casilla no es opcional, no se marca sola y es solo para lo que dice. Los menores de 14 años no pueden dar este consentimiento: necesitan el de sus padres o tutores.</p>
+    {LISTA
+      ? <p>La lista la gestiona Brevo (Sendinblue SAS, Francia), que guarda los datos en la Unión Europea y los trata por encargo mío. Brevo registra si abres los correos y en qué enlaces pulsas.</p>
+      : <p>Hoy el formulario abre tu programa de correo y me llega un mensaje desde tu propia cuenta, así que lo ve tu proveedor de correo y el mío (Google). Cuando pase a una herramienta de envío de boletines, actualizaré esta página con su nombre y dónde guarda los datos antes de usarla.</p>}
+    <p>La casilla de novedades es opcional y no viene marcada: recibes las skills igual si la dejas vacía. Los menores de 14 años no pueden dar este consentimiento: necesitan el de sus padres o tutores.</p>
     <h2>Por qué puedo tratarlos</h2>
-    <p>Porque das tu consentimiento al marcar la casilla (artículo 6.1.a del Reglamento General de Protección de Datos). Puedes retirarlo cuando quieras, sin que afecte a lo anterior.</p>
+    <p>Porque das tu consentimiento al enviarme tu correo para recibir las skills y la clase y, aparte, al marcar la casilla para las novedades (artículo 6.1.a del Reglamento General de Protección de Datos). Puedes retirarlo cuando quieras, sin que afecte a lo anterior.</p>
     <h2>Cuánto tiempo</h2>
     <p>Hasta que te des de baja. Basta con responder a cualquier correo o escribir a la dirección de arriba.</p>
     <h2>Tus derechos</h2>
     <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la dirección de arriba. Si crees que no se han respetado, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
     <h2>Esta web</h2>
     <p>{CONTADOR
-      ? <>No usa cookies. Para saber qué se lee y qué se pulsa uso <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, que cuenta visitas y clics en conjunto (página, web de procedencia, país, navegador y tamaño de pantalla) sin identificarte ni guardar tu dirección IP. La base es mi interés legítimo en saber si la web sirve.</>
+      ? <>No usa cookies. Para saber qué se lee y qué se pulsa uso <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, un servicio gestionado desde Irlanda. Cuenta visitas y clics en conjunto: página, web de procedencia, país, idioma, navegador, sistema y ancho de pantalla. Usa tu dirección IP durante unas horas, solo en memoria, para no contarte dos veces, y no la guarda. Lo hago por mi interés legítimo en saber si la web sirve (artículo 6.1.f), y puedes <a href={`${u('privacidad/')}?contar#toggle-goatcounter`}>dejar de contar en este navegador</a>, que lo recuerda en su propia memoria.</>
       : <>No usa cookies ni herramientas de analítica.</>} Está alojada en GitHub Pages (GitHub, Inc.), que registra datos técnicos de las visitas, como la dirección IP, por seguridad.</p>
   </section>
 </Base>
